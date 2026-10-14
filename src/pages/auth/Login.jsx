@@ -55,9 +55,18 @@ function getSafeUserReturnPath(state) {
  * Preserves the established role redirects while allowing USER account-gated
  * actions to resume at the intended protected page after successful login.
  */
-function getPostLoginDestination(role, userReturnPath) {
-  if (role === "ADMIN") return "/admin/dashboard";
-  if (role === "HOST") return "/host/dashboard";
+function getPostLoginDestination(role, userReturnPath, user) {
+  if (role === "ADMIN") {
+    return "/admin/dashboard";
+  }
+
+  if (role === "HOST") {
+    if (!user?.hostOnboardingCompleted) {
+      return "/host/onboarding";
+    }
+
+    return "/host/dashboard";
+  }
 
   return userReturnPath || "/user/dashboard";
 }

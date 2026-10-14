@@ -31,8 +31,8 @@ import "./UserHome.css";
  */
 function getFirstName(user) {
   if (user?.firstName) return user.firstName;
-  if (user?.name) return user.name.split(" ")[0];
-  if (user?.email) return user.email.split("@")[0];
+  // if (user?.name) return user.name.split(" ")[0];
+  // if (user?.email) return user.email.split("@")[0];
 
   return "";
 }

@@ -4,11 +4,17 @@ import HostLayout from "../layouts/HostLayout";
 import PublicLayout from "../layouts/PublicLayout";
 import UserLayout from "../layouts/UserLayout";
 import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminAuditLogs from "../pages/admin/AuditLogs";
 import AdminBookings from "../pages/admin/Bookings";
 import AdminHosts from "../pages/admin/Hosts";
 import AdminListings from "../pages/admin/Listings";
+import AdminNotifications from "../pages/admin/Notifications";
+import AdminPayments from "../pages/admin/Payments";
+import AdminProperties from "../pages/admin/Properties";
+import AdminRefunds from "../pages/admin/Refunds";
 import AdminReports from "../pages/admin/Reports";
 import AdminReviews from "../pages/admin/Reviews";
+import AdminSettings from "../pages/admin/Settings";
 import AdminTransactions from "../pages/admin/Transactions";
 import AdminUsers from "../pages/admin/Users";
 import ForgotPassword from "../pages/auth/ForgotPassword";
@@ -45,6 +51,7 @@ import UserProfile from "../pages/user/UserProfile";
 import Wishlist from "../pages/user/Wishlist";
 import { userHomePreviewIdentity } from "../data/userHomeData";
 import RoleRoute from "./RoleRoute";
+
 
 /**
  * Wraps public placeholder pages in the shared public layout.
@@ -256,10 +263,16 @@ export default function AppRoutes() {
       <Route path="/admin/users" element={<AdminPage><AdminUsers /></AdminPage>} />
       <Route path="/admin/hosts" element={<AdminPage><AdminHosts /></AdminPage>} />
       <Route path="/admin/listings" element={<AdminPage><AdminListings /></AdminPage>} />
+      <Route path="/admin/properties" element={<AdminPage><AdminProperties /></AdminPage>} />
       <Route path="/admin/bookings" element={<AdminPage><AdminBookings /></AdminPage>} />
       <Route path="/admin/transactions" element={<AdminPage><AdminTransactions /></AdminPage>} />
+      <Route path="/admin/payments" element={<AdminPage><AdminPayments /></AdminPage>} />
+      <Route path="/admin/refunds" element={<AdminPage><AdminRefunds /></AdminPage>} />
       <Route path="/admin/reviews" element={<AdminPage><AdminReviews /></AdminPage>} />
       <Route path="/admin/reports" element={<AdminPage><AdminReports /></AdminPage>} />
+      <Route path="/admin/notifications" element={<AdminPage><AdminNotifications /></AdminPage>} />
+      <Route path="/admin/audit-logs" element={<AdminPage><AdminAuditLogs /></AdminPage>} />
+      <Route path="/admin/settings" element={<AdminPage><AdminSettings /></AdminPage>} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>
