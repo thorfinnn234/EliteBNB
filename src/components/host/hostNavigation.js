@@ -37,6 +37,7 @@ export const primaryHostNavItems = [
   },
   {
     label: "Reservations",
+    shortLabel: "Bookings",
     meta: "Guest flow",
     icon: BarChart3,
     to: "/host/reservations",

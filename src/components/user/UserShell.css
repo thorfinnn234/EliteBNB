@@ -522,7 +522,8 @@
   left: max(0.85rem, env(safe-area-inset-left));
   z-index: 35;
   display: none;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 0.2rem;
   padding: 0.42rem;
   border: 1px solid rgba(250, 249, 246, 0.16);
@@ -1608,4 +1609,19 @@
   margin-left: 0.12rem;
   opacity: 1;
   transform: translateX(0);
+}
+
+/* Logout buttons share a red destructive treatment. */
+.elite-user-sidebar__logout,
+.elite-user-dock__logout {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.elite-user-sidebar__logout:hover,
+.elite-user-dock__logout:hover {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
 }

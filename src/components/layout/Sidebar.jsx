@@ -199,7 +199,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/65 transition hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-xl bg-red-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-red-700"
         >
           <LogOut size={19} strokeWidth={1.8} />
           Logout

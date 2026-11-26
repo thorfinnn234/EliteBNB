@@ -153,10 +153,40 @@
 }
 
 .elite-host-sidebar__nav {
+  align-content: start;
   display: grid;
+  flex: 1 1 auto;
   gap: 0.45rem;
+  margin-inline: -0.35rem;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: 0.35rem;
+  position: relative;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-width: thin;
+  z-index: 1;
+}
+
+/* Footer (logout) stays pinned and visible on short screens. */
+.elite-host-sidebar__footer {
+  flex: 0 0 auto;
   position: relative;
   z-index: 1;
+}
+
+@media (max-height: 820px) {
+  .elite-host-sidebar {
+    padding-block: 1rem;
+  }
+
+  .elite-host-sidebar__nav {
+    gap: 0.2rem;
+  }
+
+  .elite-host-sidebar__group-label {
+    margin-block: 0.5rem 0.2rem;
+  }
 }
 
 .elite-host-sidebar__group-label {
@@ -788,4 +818,21 @@
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Logout buttons share a red destructive treatment. */
+.elite-host-sidebar__logout,
+.elite-host-profile-menu__item.is-danger,
+.elite-host-mobile-nav__item.is-danger {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.elite-host-sidebar__logout:hover,
+.elite-host-profile-menu__item.is-danger:hover,
+.elite-host-mobile-nav__item.is-danger:hover {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
 }

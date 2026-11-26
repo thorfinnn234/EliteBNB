@@ -1,24 +1,11 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { authService } from "../../services/authService";
+import { getApiErrorMessage } from "../../services/getApiErrorMessage";
 
 import AuthLayout from "../../components/auth/AuthLayout";
-
-/**
- * Extracts backend auth errors into a string safe for UI rendering.
- * Some responses provide `{ message }`, while others may return a plain string.
- */
-function getAuthErrorMessage(error, fallback) {
-  const responseData = error.response?.data;
-
-  return (
-    responseData?.message ||
-    responseData?.error ||
-    (typeof responseData === "string" ? responseData : fallback)
-  );
-}
 
 /**
  * Detects unverified-email login failures across likely backend phrasings.
@@ -86,6 +73,8 @@ export default function Login() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const passwordWasReset = searchParams.get("reset") === "success";
   const { login } = useAuth();
 
   const [loading, setLoading] = useState(false);
@@ -123,7 +112,8 @@ export default function Login() {
       const data = response.data;
       const { token, user: responseUser, ...topLevelUserFields } = data;
       const authenticatedUser = responseUser ?? topLevelUserFields;
-      const role = authenticatedUser.role ?? data.role;
+      const rawRole = authenticatedUser.role ?? data.role;
+      const role = typeof rawRole === "string" ? rawRole.toUpperCase() : "";
 
       login({
         token,
@@ -133,9 +123,16 @@ export default function Login() {
         },
       });
 
-      navigate(getPostLoginDestination(role, getSafeUserReturnPath(location.state)));
+      navigate(
+        getPostLoginDestination(
+          role,
+          getSafeUserReturnPath(location.state),
+          authenticatedUser,
+        ),
+        { replace: true },
+      );
     } catch (err) {
-      const message = getAuthErrorMessage(err, "Login failed");
+      const message = getApiErrorMessage(err, "Login failed");
 
       if (isEmailVerificationError(message)) {
         navigate(`/verify-email?email=${encodeURIComponent(formData.email)}`);
@@ -168,6 +165,12 @@ export default function Login() {
         </div>
 
         <form onSubmit={handleSubmit} className="elite-auth-form__fields">
+          {passwordWasReset && !error ? (
+            <p className="elite-auth-form__notice" role="status">
+              Password updated. Sign in with your new password.
+            </p>
+          ) : null}
+
           <div className="elite-auth-form__field">
             <label htmlFor="email">Email</label>
 

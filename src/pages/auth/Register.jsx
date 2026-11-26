@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import registerVisualImage from "../../assets/home/story-coastal-dusk.jpg";
 import AuthLayout from "../../components/auth/AuthLayout";
 import { authService } from "../../services/authService";
+import { getApiErrorMessage } from "../../services/getApiErrorMessage";
 
 /**
  * Renders the account creation form while preserving the existing registration
@@ -53,11 +54,7 @@ export default function Register() {
 
       navigate(`/verify-email?email=${encodeURIComponent(formData.email)}`);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          err.response?.data ||
-          "Registration failed",
-      );
+      setError(getApiErrorMessage(err, "Registration failed"));
     } finally {
       setLoading(false);
     }

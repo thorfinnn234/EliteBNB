@@ -85,25 +85,27 @@
   outline-offset: 4px;
 }
 
+/* Image column stays pinned to the viewport and fills it, however long the form is. */
 .elite-auth__visual-panel {
-  align-items: center;
+  align-self: start;
+  block-size: 100dvh;
   display: flex;
+  inset-block-start: 0;
   min-inline-size: 0;
-  padding: clamp(1.2rem, 2.6vw, 2.6rem);
-}
-
-.elite-auth__clip {
-  position: absolute;
+  padding: clamp(0.85rem, 1.6vw, 1.5rem);
+  position: sticky;
 }
 
 .elite-auth__visual-frame {
   animation: eliteAuthVisualReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
-  block-size: min(86dvh, 820px);
-  border-radius: 8px;
-  clip-path: url("#authImageClip");
-  inline-size: 100%;
+  background: #0b1430;
+  block-size: 100%;
+  border-radius: clamp(18px, 2vw, 28px);
+  box-shadow: 0 30px 80px rgba(5, 11, 29, 0.18);
+  container-type: inline-size;
+  flex: 1;
   isolation: isolate;
-  min-block-size: 38rem;
+  min-block-size: 0;
   overflow: hidden;
   position: relative;
   transform: translateZ(0);
@@ -113,7 +115,10 @@
   block-size: 100%;
   display: block;
   inline-size: 100%;
+  inset: 0;
   object-fit: cover;
+  object-position: center;
+  position: absolute;
   transform: scale(1.012);
   transition:
     filter 500ms ease,
@@ -139,7 +144,7 @@
 .elite-auth__visual-copy {
   animation: eliteAuthVisualCopyIn 560ms ease 360ms both;
   inset: auto auto clamp(2rem, 4vw, 3.8rem) clamp(1.8rem, 4vw, 4rem);
-  max-inline-size: min(34rem, 68%);
+  max-inline-size: min(34rem, 84%);
   position: absolute;
   z-index: 2;
 }
@@ -162,10 +167,11 @@
 .elite-auth__visual-copy h2 {
   color: #ffffff;
   font-family: var(--elite-font-display);
-  font-size: clamp(3.2rem, 5.6vw, 6.4rem);
+  font-size: clamp(2.2rem, 9cqi, 5.6rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   margin: 0.75rem 0 1rem;
+  text-wrap: balance;
 }
 
 .elite-auth__visual-copy span {
@@ -177,8 +183,10 @@
 .elite-auth__visual-details {
   animation: eliteAuthPillsIn 520ms ease 460ms both;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.65rem;
-  inset: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem) auto auto;
+  inset: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) auto clamp(1.25rem, 3vw, 2.25rem);
+  justify-content: flex-end;
   position: absolute;
   z-index: 2;
 }
@@ -393,10 +401,13 @@
   border: 0;
   color: #64748b;
   cursor: pointer;
+  block-size: 2.25rem;
+  border-radius: 8px;
   display: inline-flex;
-  inset: 50% 0.9rem auto auto;
+  inline-size: 2.25rem;
+  inset: 50% 0.4rem auto auto;
   justify-content: center;
-  padding: 0.25rem;
+  padding: 0;
   position: absolute;
   transform: translateY(-50%);
   transition:
@@ -780,9 +791,8 @@
     margin-top: 0.75rem;
   }
 
-  .elite-auth__visual-frame {
-    block-size: calc(100dvh - 2.5rem);
-    min-block-size: 0;
+  .elite-auth__visual-copy span {
+    display: none;
   }
 }
 
@@ -791,25 +801,31 @@
     grid-template-columns: 1fr;
   }
 
+  /* Stacked layout: image becomes a proportional banner instead of a fixed-height strip. */
   .elite-auth__visual-panel {
+    block-size: auto;
     order: -1;
     padding: 1rem 1rem 0;
+    position: static;
   }
 
   .elite-auth__visual-frame {
     animation-duration: 520ms;
-    block-size: 14rem;
-    min-block-size: 0;
-    clip-path: none;
+    aspect-ratio: 16 / 9;
+    block-size: auto;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(5, 11, 29, 0.14);
+    max-block-size: 42dvh;
+    min-block-size: 12rem;
   }
 
   .elite-auth__visual-copy {
     inset: auto 1.2rem 1.2rem;
-    max-inline-size: 26rem;
+    max-inline-size: 30rem;
   }
 
   .elite-auth__visual-copy h2 {
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: clamp(1.75rem, 7cqi, 3rem);
     margin-bottom: 0;
   }
 
@@ -852,7 +868,10 @@
   }
 
   .elite-auth__visual-frame {
-    block-size: 11rem;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    max-block-size: 34dvh;
+    min-block-size: 10.5rem;
   }
 
   .elite-auth__visual-copy {
@@ -860,7 +879,7 @@
   }
 
   .elite-auth__visual-copy h2 {
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 8cqi, 2.2rem);
   }
 
   .elite-auth__form-panel {
@@ -923,4 +942,63 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* ---- Password recovery additions ---- */
+
+.elite-auth-form__notice {
+  background: rgba(22, 163, 74, 0.08);
+  border-left: 2px solid #16a34a;
+  border-radius: 8px;
+  color: #166534;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+}
+
+.elite-auth-form__intro strong {
+  color: #172554;
+  overflow-wrap: anywhere;
+}
+
+.elite-auth-form__input--code {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.45em;
+  text-align: center;
+}
+
+.elite-auth-form__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.elite-auth-form__submit--link {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.elite-auth-form__text-button {
+  background: none;
+  border: 0;
+  color: #8a6500;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 0;
+}
+
+.elite-auth-form__text-button:hover,
+.elite-auth-form__text-button:focus-visible {
+  color: #172554;
+  text-decoration: underline;
+}
+
+.elite-auth-form__text-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }

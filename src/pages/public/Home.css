@@ -274,16 +274,17 @@
 .elite-home__booking-shell {
   bottom: 4rem;
   inline-size: min(88vw, 74rem);
-  inset-inline: 50%;
+  /* Centered with margins, not transform: GSAP animates transform on scroll. */
+  inset-inline: 0;
+  margin-inline: auto;
   position: absolute;
-  transform: translateX(-50%);
   z-index: 4;
 }
 
 .elite-home__scroll-cue {
   align-items: center;
   bottom: 2rem;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(23, 37, 84, 0.62);
   display: flex;
   font-size: 0.72rem;
   font-weight: 800;
@@ -1579,13 +1580,13 @@
 
 @keyframes eliteHeroHeadingReveal {
   from {
-    clip-path: inset(0 0 22% 0);
+    clip-path: inset(-0.2em -0.1em 22% -0.1em);
     opacity: 0;
     transform: translateY(18px);
   }
 
   to {
-    clip-path: inset(0);
+    clip-path: inset(-0.2em -0.1em -0.3em -0.1em);
     opacity: 1;
     transform: translateY(0);
   }

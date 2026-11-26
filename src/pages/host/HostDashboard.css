@@ -1199,3 +1199,51 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---- Layout polish ---- */
+
+/* Metric icons stay square instead of stretching to the card height. */
+.elite-host-dashboard__metric-icon {
+  align-self: flex-start;
+  block-size: 2.8rem;
+  min-block-size: 0;
+}
+
+/* Buttons keep their label on one line. */
+.elite-host-dashboard__primary-action,
+.elite-host-dashboard__secondary-action,
+.elite-host-dashboard__attention button,
+.elite-host-dashboard__panel-header button,
+.elite-host-dashboard__panel--revenue button,
+.elite-host-dashboard__listing-footer button {
+  white-space: nowrap;
+}
+
+.elite-host-dashboard__attention button {
+  padding-inline: 0.95rem;
+}
+
+/* Listing cards share a height and pin price + Manage to the bottom edge. */
+.elite-host-dashboard__listing-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.elite-host-dashboard__listing-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.elite-host-dashboard__listing-footer {
+  margin-block-start: auto;
+}
+
+/* Text-style hero link gets a comfortable tap target. */
+.elite-host-dashboard__hero-property-copy > button {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  min-block-size: 2rem;
+  white-space: nowrap;
+}

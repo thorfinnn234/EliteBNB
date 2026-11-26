@@ -4,7 +4,6 @@ export const bookingService = {
   create: (payload) => api.post("/bookings", payload),
 
   getMine: () => api.get("/bookings/my"),
-  getById: (id) => api.get(`/bookings/${id}`),
 
   getHostReservations: () => api.get("/bookings/host"),
 

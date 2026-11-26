@@ -12,7 +12,7 @@ test("base URL supports a host or an existing /api suffix", () => {
 });
 
 test("authentication and public property requests omit stored tokens", () => {
-  for (const url of ["/auth/login", "/auth/register", "/auth/verify-email", "/auth/resend-verification"]) {
+  for (const url of ["/auth/login", "/auth/register", "/auth/verify-email", "/auth/resend-verification", "/auth/forgot-password", "/auth/verify-reset-code", "/auth/reset-password"]) {
     assert.equal(isPublicApiRequest({ method: "post", url }), true);
   }
   for (const url of ["/properties?status=ACTIVE", "/api/properties", "/properties/search", "/properties/1", "/properties/1/images", "/properties/1/reviews", "/properties/1/availability"]) {

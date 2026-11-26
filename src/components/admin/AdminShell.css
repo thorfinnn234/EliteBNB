@@ -630,3 +630,24 @@
     transform: none;
   }
 }
+
+/* Logout buttons share a red destructive treatment. */
+.elite-admin-sidebar__logout,
+.elite-admin-topbar__logout,
+.elite-admin-mobile-sheet__logout {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.elite-admin-sidebar__logout:hover,
+.elite-admin-sidebar__logout:focus-visible,
+.elite-admin-topbar__logout:hover,
+.elite-admin-topbar__logout:focus-visible,
+.elite-admin-mobile-sheet__logout:hover,
+.elite-admin-mobile-sheet__logout:focus-visible {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
+}

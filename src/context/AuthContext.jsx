@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./AuthContextBase";
+import { adminService } from "../services/adminService";
 import { hostProfileService } from "../services/hostProfileService";
 import { userService } from "../services/userService";
 
@@ -25,13 +26,13 @@ function clearStoredAuth() {
 }
 
 /**
- * Returns the profile service that matches the previously authenticated role.
- * ADMIN has no confirmed profile endpoint yet, so refresh is intentionally not
- * restored for ADMIN until the backend exposes an authoritative contract.
+ * Returns the profile service that matches the previously authenticated role,
+ * so a page refresh can restore the session for every role.
  */
 function getProfileServiceForRole(role) {
   if (role === "USER") return userService;
   if (role === "HOST") return hostProfileService;
+  if (role === "ADMIN") return adminService;
 
   return null;
 }
