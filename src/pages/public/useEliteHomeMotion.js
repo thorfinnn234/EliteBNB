@@ -18,7 +18,7 @@ export function useEliteHomeMotion(rootRef, prefersReducedMotion) {
       const revealElements = gsap.utils.toArray("[data-home-reveal]");
       const parallaxElements = gsap.utils.toArray("[data-parallax-depth]");
       const isDesktopStory = window.matchMedia("(min-width: 1024px)").matches;
-      const isCompactHero = window.matchMedia("(max-width: 700px)").matches;
+      const isCompactHero = window.matchMedia("(max-width: 960px)").matches;
       const isCompactReveal = window.matchMedia("(max-width: 960px)").matches;
 
       /**

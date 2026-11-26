@@ -2168,3 +2168,29 @@
     transform: none !important;
   }
 }
+
+/* Tablet: the booking bar wraps to two columns, so it sits below the hero copy
+   in normal flow instead of floating over the headline. */
+@media (min-width: 701px) and (max-width: 960px) {
+  .elite-home__hero {
+    align-content: end;
+    padding-bottom: 3.5rem;
+    row-gap: 1.75rem;
+  }
+
+  .elite-home__hero-copy {
+    padding-block-end: 0;
+  }
+
+  .elite-home__booking-shell {
+    bottom: auto;
+    inline-size: 100%;
+    inset-inline: auto;
+    margin-inline: 0;
+    position: relative;
+  }
+
+  .elite-home__scroll-cue {
+    display: none;
+  }
+}

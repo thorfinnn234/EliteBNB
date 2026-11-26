@@ -218,7 +218,7 @@ export default function Calendar() {
                     onChange={(event) =>
                       setSelectedPropertyId(event.target.value)
                     }
-                    className="w-full rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#111827] outline-none focus:border-[#172554]"
+                    className="pr-10 w-full rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#111827] outline-none focus:border-[#172554]"
                   >
                     {properties.map((property) => (
                       <option

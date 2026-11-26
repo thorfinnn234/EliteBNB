@@ -2348,3 +2348,16 @@
     margin-top: 0;
   }
 }
+
+/* Laptop/tablet landscape: destination gets its own row so the date fields
+   keep enough room for "mm/dd/yyyy" and the calendar icon. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .elite-user-home__intro-search .elite-guest-search {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .elite-user-home__intro-search .elite-guest-search__field--destination,
+  .elite-user-home__intro-search .elite-guest-search__submit {
+    grid-column: 1 / -1;
+  }
+}

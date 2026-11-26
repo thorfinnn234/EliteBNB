@@ -1625,3 +1625,57 @@
   background: #b91c1c;
   color: #ffffff;
 }
+
+/* ---- Small-phone polish ---- */
+
+/* Top bar title shrinks into its column instead of running under the icons. */
+@media (max-width: 860px) {
+  .elite-user-topbar__context {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .elite-user-topbar__eyebrow,
+  .elite-user-topbar h1 {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .elite-user-topbar {
+    column-gap: 0.5rem;
+  }
+
+  .elite-user-topbar__brand .elite-logo--primary {
+    width: 5.6rem;
+  }
+
+  .elite-user-topbar__eyebrow {
+    font-size: 0.56rem;
+  }
+
+  .elite-user-topbar h1 {
+    font-size: 0.86rem;
+  }
+}
+
+/* Six-tab bottom nav: tighter labels so neighbours never touch. */
+@media (max-width: 380px) {
+  .elite-user-bottom-nav {
+    gap: 0.1rem;
+    padding: 0.35rem;
+  }
+
+  .elite-user-bottom-nav .elite-user-nav__link {
+    font-size: 0.56rem;
+    letter-spacing: -0.01em;
+    min-width: 0;
+    overflow: hidden;
+    padding-inline: 0.05rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

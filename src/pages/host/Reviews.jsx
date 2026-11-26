@@ -203,7 +203,7 @@ export default function Reviews() {
                     <select
                       value={sortBy}
                       onChange={(event) => setSortBy(event.target.value)}
-                      className="rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                      className="pr-10 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
                     >
                       <option value="recent">Most Recent</option>
                       <option value="rating-high">Highest Rated</option>
@@ -212,7 +212,7 @@ export default function Reviews() {
                     <select
                       value={filterRating}
                       onChange={(event) => setFilterRating(event.target.value)}
-                      className="rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                      className="pr-10 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
                     >
                       <option value="all">All Ratings</option>
                       {[5, 4, 3, 2, 1].map((rating) => (

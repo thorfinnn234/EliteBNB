@@ -292,7 +292,7 @@ export default function HostListings() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#172554] outline-none focus:border-[#D4A72C]"
+                className="pr-10 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#172554] outline-none focus:border-[#D4A72C]"
               >
                 <option value="All">All Listings</option>
                 <option value="ACTIVE">Active</option>

@@ -290,14 +290,14 @@ function NotificationCard({
           : "border-[#D4A72C]/40 bg-[#fffdf7]"
       }`}
     >
-      <div className="flex gap-3">
+      <div className="flex flex-col sm:flex-row sm:gap-3">
         <button
           type="button"
-          className="flex min-w-0 flex-1 gap-4 rounded-xl p-3 text-left transition hover:bg-[#FAF9F6]"
+          className="flex min-w-0 flex-1 gap-3 rounded-xl p-3 text-left sm:gap-4 transition hover:bg-[#FAF9F6]"
           onClick={() => onOpen(notification)}
         >
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${
               notification.read
                 ? "bg-[#F8FAFC] text-[#64748B]"
                 : "bg-[#D4A72C]/10 text-[#D4A72C]"
@@ -335,13 +335,14 @@ function NotificationCard({
           </span>
         </button>
 
-        <div className="flex shrink-0 items-start gap-2 p-3 pl-0">
+        <div className="flex shrink-0 items-start justify-end gap-2 px-3 pb-2 sm:p-3 sm:pl-0">
           {!notification.read ? (
             <button
               type="button"
               disabled={updating}
               onClick={() => onRead(notification.id)}
               title="Mark as read"
+              aria-label="Mark as read"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#172554] transition hover:border-[#D4A72C] hover:text-[#D4A72C] disabled:opacity-50"
             >
               {updating ? (
@@ -357,6 +358,7 @@ function NotificationCard({
             disabled={updating}
             onClick={() => onDelete(notification.id)}
             title="Delete notification"
+            aria-label="Delete notification"
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#94A3B8] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
           >
             <Trash2 size={17} />
@@ -579,7 +581,7 @@ export default function NotificationCenter({ audience = "user" }) {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-[#FAF9F6] p-5 md:p-8">
+      <section className="min-h-screen bg-[#FAF9F6] p-4 sm:p-5 md:p-8">
         <div className="mx-auto max-w-5xl">
           <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white">
             <div className="text-center">

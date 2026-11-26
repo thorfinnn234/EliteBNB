@@ -938,6 +938,7 @@
   }
 
   .elite-booking-bar__button {
+    grid-column: 1 / -1;
     min-block-size: 3.35rem;
   }
 }

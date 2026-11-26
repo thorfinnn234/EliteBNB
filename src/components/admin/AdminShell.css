@@ -651,3 +651,44 @@
   background: #b91c1c;
   color: #ffffff;
 }
+
+/* Sidebar: the link list scrolls; brand and Logout stay visible on short screens. */
+.elite-admin-sidebar {
+  overflow: hidden;
+}
+
+.elite-admin-sidebar__brand,
+.elite-admin-sidebar__logout {
+  flex: 0 0 auto;
+}
+
+.elite-admin-sidebar__nav {
+  align-content: start;
+  flex: 1 1 auto;
+  margin-inline: -0.35rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: 0.35rem;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-width: thin;
+}
+
+.elite-admin-sidebar__logout {
+  margin-top: 0.75rem;
+}
+
+@media (max-height: 820px) {
+  .elite-admin-sidebar {
+    padding-block: 1rem;
+  }
+
+  .elite-admin-sidebar__brand {
+    padding-bottom: 0.9rem;
+  }
+
+  .elite-admin-sidebar__nav {
+    gap: 0.15rem;
+    padding-block: 0.75rem;
+  }
+}

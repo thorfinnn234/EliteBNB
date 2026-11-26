@@ -777,7 +777,7 @@ function AddressStep({
             name="country"
             value={form.country}
             onChange={onChange}
-            className="mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-[#111827] outline-none transition focus:border-[#D4A72C]"
+            className="pr-10 mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-[#111827] outline-none transition focus:border-[#D4A72C]"
           >
             <option value="Nigeria">
               Nigeria

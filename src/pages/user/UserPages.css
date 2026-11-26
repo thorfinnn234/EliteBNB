@@ -5810,3 +5810,22 @@ for ownership, then hydrated property data for imagery and stay facts.
   background: #b91c1c;
   color: #ffffff;
 }
+
+/* Narrow phones: trip ticket details stack as label/value rows. */
+@media (max-width: 400px) {
+  .elite-trips-hero-ticket dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .elite-trips-hero-ticket div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .elite-trips-hero-ticket dd {
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
