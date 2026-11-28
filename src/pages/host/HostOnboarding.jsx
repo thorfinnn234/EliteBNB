@@ -433,11 +433,11 @@ export default function HostOnboarding() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
+      <main className="flex min-h-screen items-center justify-center bg-ivory">
         <div className="text-center">
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#D4A72C]" />
+          <Loader2 className="mx-auto h-8 w-8 animate-spin text-gold" />
 
-          <p className="mt-4 text-sm font-semibold text-[#64748B]">
+          <p className="mt-4 text-sm font-semibold text-slate">
             Preparing your hosting journey...
           </p>
         </div>
@@ -446,17 +446,17 @@ export default function HostOnboarding() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#FAF9F6]">
+    <main className="flex min-h-screen flex-col bg-ivory">
       {/* TOP BAR */}
       <header className="border-b border-[#E5E7EB] bg-white">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="text-xl font-black tracking-tight text-[#172554]"
+            className="text-xl font-black tracking-tight text-navy"
           >
             Elite
-            <span className="text-[#D4A72C]">
+            <span className="text-gold">
               BNB
             </span>
           </button>
@@ -467,13 +467,13 @@ export default function HostOnboarding() {
                 type="button"
                 disabled={saving}
                 onClick={handleSaveAndExit}
-                className="rounded-full border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-bold text-[#172554] transition hover:border-[#172554] disabled:opacity-50"
+                className="rounded-full border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-bold text-navy transition hover:border-navy disabled:opacity-50"
               >
                 Save & Exit
               </button>
             )}
 
-            <div className="hidden rounded-full bg-[#F8FAFC] px-4 py-2 text-xs font-bold text-[#64748B] sm:block">
+            <div className="hidden rounded-full bg-[#F8FAFC] px-4 py-2 text-xs font-bold text-slate sm:block">
               Host setup
             </div>
           </div>
@@ -484,7 +484,7 @@ export default function HostOnboarding() {
       {step > 1 && (
         <div className="h-1 bg-[#E5E7EB]">
           <div
-            className="h-full bg-[#D4A72C] transition-all duration-500"
+            className="h-full bg-gold transition-all duration-500"
             style={{
               width: `${
                 ((step - 1) /
@@ -500,7 +500,7 @@ export default function HostOnboarding() {
       <section className="flex flex-1 items-center">
         <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
           {step > 1 && (
-            <p className="mb-6 text-xs font-extrabold uppercase tracking-[0.18em] text-[#D4A72C]">
+            <p className="mb-6 text-xs font-extrabold uppercase tracking-[0.18em] text-gold">
               Step {step - 1} of {TOTAL_STEPS - 1}
             </p>
           )}
@@ -550,7 +550,7 @@ export default function HostOnboarding() {
                 type="button"
                 disabled={saving}
                 onClick={handleBack}
-                className="flex items-center gap-2 text-sm font-bold text-[#172554] underline decoration-[#172554]/30 underline-offset-4 disabled:opacity-50"
+                className="flex items-center gap-2 text-sm font-bold text-navy underline decoration-navy/30 underline-offset-4 disabled:opacity-50"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
@@ -562,7 +562,7 @@ export default function HostOnboarding() {
             type="button"
             disabled={saving}
             onClick={handleContinue}
-            className="flex min-w-[135px] items-center justify-center gap-2 rounded-xl bg-[#172554] px-6 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1E3A8A] disabled:cursor-wait disabled:opacity-60"
+            className="flex min-w-[135px] items-center justify-center gap-2 rounded-xl bg-navy px-6 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1E3A8A] disabled:cursor-wait disabled:opacity-60"
           >
             {saving ? (
               <>
@@ -591,20 +591,20 @@ function WelcomeStep() {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D4A72C]/10 text-[#D4A72C]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/10 text-gold">
           <Sparkles className="h-7 w-7" />
         </div>
 
-        <p className="mt-7 text-sm font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
+        <p className="mt-7 text-sm font-bold uppercase tracking-[0.18em] text-gold">
           Welcome to hosting
         </p>
 
-        <h1 className="mt-4 max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-[#172554] sm:text-5xl lg:text-6xl">
+        <h1 className="mt-4 max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
           Turn your space into somewhere worth
           discovering.
         </h1>
 
-        <p className="mt-6 max-w-xl text-base leading-8 text-[#64748B] sm:text-lg">
+        <p className="mt-6 max-w-xl text-base leading-8 text-slate sm:text-lg">
           We'll guide you through the essentials,
           learn a little about you, and help you
           publish your first EliteBNB stay.
@@ -612,10 +612,10 @@ function WelcomeStep() {
       </div>
 
       <div className="relative mx-auto w-full max-w-lg">
-        <div className="absolute -left-8 -top-8 h-36 w-36 rounded-full bg-[#D4A72C]/10 blur-2xl" />
+        <div className="absolute -left-8 -top-8 h-36 w-36 rounded-full bg-gold/10 blur-2xl" />
 
-        <div className="relative overflow-hidden rounded-[32px] bg-[#172554] p-8 text-white shadow-2xl sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
+        <div className="relative overflow-hidden rounded-[32px] bg-navy p-8 text-white shadow-2xl sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
             Your journey
           </p>
 
@@ -652,18 +652,18 @@ function PersonalDetailsStep({
     <div className="mx-auto max-w-2xl">
       <StepIcon icon={UserRound} />
 
-      <h1 className="mt-6 text-3xl font-black tracking-tight text-[#172554] sm:text-4xl">
+      <h1 className="mt-6 text-3xl font-black tracking-tight text-navy sm:text-4xl">
         Let's get to know you.
       </h1>
 
-      <p className="mt-3 text-base leading-7 text-[#64748B]">
+      <p className="mt-3 text-base leading-7 text-slate">
         Guests feel more comfortable when they know
         who's behind the place they're booking.
       </p>
 
       <div className="mt-9 space-y-6">
         <div>
-          <label className="text-sm font-bold text-[#172554]">
+          <label className="text-sm font-bold text-navy">
             Phone number
           </label>
 
@@ -673,7 +673,7 @@ function PersonalDetailsStep({
             onChange={onChange}
             type="tel"
             placeholder="+234 801 234 5678"
-            className="mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-[#111827] outline-none transition focus:border-[#D4A72C] focus:ring-4 focus:ring-[#D4A72C]/10"
+            className="mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-charcoal outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/10"
           />
 
           <p className="mt-2 text-xs text-[#94A3B8]">
@@ -684,7 +684,7 @@ function PersonalDetailsStep({
 
         <div>
           <div className="flex justify-between gap-4">
-            <label className="text-sm font-bold text-[#172554]">
+            <label className="text-sm font-bold text-navy">
               Tell guests a little about yourself
             </label>
 
@@ -700,7 +700,7 @@ function PersonalDetailsStep({
             maxLength={1000}
             rows={5}
             placeholder="A little about you, what you enjoy, or what kind of host you'd like to be..."
-            className="mt-2 w-full resize-none rounded-2xl border border-[#D1D5DB] bg-white p-5 text-[#111827] outline-none transition focus:border-[#D4A72C] focus:ring-4 focus:ring-[#D4A72C]/10"
+            className="mt-2 w-full resize-none rounded-2xl border border-[#D1D5DB] bg-white p-5 text-charcoal outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/10"
           />
         </div>
       </div>
@@ -718,19 +718,19 @@ function AddressStep({
     <div className="mx-auto max-w-2xl">
       <StepIcon icon={MapPin} />
 
-      <h1 className="mt-6 text-3xl font-black tracking-tight text-[#172554] sm:text-4xl">
+      <h1 className="mt-6 text-3xl font-black tracking-tight text-navy sm:text-4xl">
         Where do you live?
       </h1>
 
-      <p className="mt-3 text-base leading-7 text-[#64748B]">
+      <p className="mt-3 text-base leading-7 text-slate">
         Add a valid residential address. This helps us
         maintain a trusted hosting community.
       </p>
 
       <div className="mt-5 flex items-start gap-3 rounded-2xl bg-[#F8FAFC] p-4">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A72C]" />
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
 
-        <p className="text-sm leading-6 text-[#64748B]">
+        <p className="text-sm leading-6 text-slate">
           Your residential address is account information.
           It won't automatically become the address of
           your listing.
@@ -742,7 +742,7 @@ function AddressStep({
           type="button"
           disabled={detectingLocation}
           onClick={onDetectLocation}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#D4A72C] bg-white px-5 py-4 text-sm font-extrabold text-[#172554] transition hover:bg-[#FFF8E1] disabled:cursor-wait disabled:opacity-60 sm:w-fit"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-gold bg-white px-5 py-4 text-sm font-extrabold text-navy transition hover:bg-[#FFF8E1] disabled:cursor-wait disabled:opacity-60 sm:w-fit"
         >
           {detectingLocation ? (
             <>
@@ -758,7 +758,7 @@ function AddressStep({
         </button>
 
         <div>
-          <label className="text-sm font-bold text-[#172554]">
+          <label className="text-sm font-bold text-navy">
             Street address
           </label>
 
@@ -770,7 +770,7 @@ function AddressStep({
               value={form.address}
               onChange={onChange}
               placeholder="Enter your street address"
-              className="w-full rounded-2xl border border-[#D1D5DB] bg-white py-4 pl-12 pr-5 text-[#111827] outline-none transition focus:border-[#D4A72C] focus:ring-4 focus:ring-[#D4A72C]/10"
+              className="w-full rounded-2xl border border-[#D1D5DB] bg-white py-4 pl-12 pr-5 text-charcoal outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/10"
             />
           </div>
         </div>
@@ -794,7 +794,7 @@ function AddressStep({
         </div>
 
         <div>
-          <label className="text-sm font-bold text-[#172554]">
+          <label className="text-sm font-bold text-navy">
             Country
           </label>
 
@@ -802,7 +802,7 @@ function AddressStep({
             name="country"
             value={form.country}
             onChange={onChange}
-            className="mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-[#111827] outline-none transition focus:border-[#D4A72C]"
+            className="pr-10 mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-charcoal outline-none transition focus:border-gold"
           >
             <option value="Nigeria">
               Nigeria
@@ -829,19 +829,19 @@ function AddressStep({
 function ListingIntroductionStep() {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D4A72C]/10 text-[#D4A72C]">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gold/10 text-gold">
         <Home className="h-8 w-8" />
       </div>
 
-      <p className="mt-7 text-sm font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
+      <p className="mt-7 text-sm font-bold uppercase tracking-[0.18em] text-gold">
         You're ready
       </p>
 
-      <h1 className="mx-auto mt-4 max-w-2xl text-4xl font-black tracking-tight text-[#172554] sm:text-5xl">
+      <h1 className="mx-auto mt-4 max-w-2xl text-4xl font-black tracking-tight text-navy sm:text-5xl">
         Now, let's create your first listing.
       </h1>
 
-      <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-[#64748B]">
+      <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-slate">
         We'll take it one step at a time. Tell us what
         kind of place you're hosting, what it offers,
         and what makes it special.
@@ -864,7 +864,7 @@ function ListingIntroductionStep() {
         />
       </div>
 
-      <p className="mt-8 text-sm font-semibold text-[#64748B]">
+      <p className="mt-8 text-sm font-semibold text-slate">
         From here, you can also Save & Exit and
         continue later.
       </p>
@@ -885,19 +885,19 @@ function ComingListingStep({ step }) {
 
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D4A72C]/10 text-[#D4A72C]">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gold/10 text-gold">
         <Home className="h-8 w-8" />
       </div>
 
-      <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-[#D4A72C]">
+      <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-gold">
         First listing
       </p>
 
-      <h1 className="mt-3 text-3xl font-black text-[#172554] sm:text-4xl">
+      <h1 className="mt-3 text-3xl font-black text-navy sm:text-4xl">
         {titles[step]}
       </h1>
 
-      <p className="mt-4 text-[#64748B]">
+      <p className="mt-4 text-slate">
         This step is ready for us to connect to your
         existing property creation API next.
       </p>
@@ -912,7 +912,7 @@ function JourneyItem({
 }) {
   return (
     <div className="flex gap-5">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-xs font-black text-[#D4A72C]">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-xs font-black text-gold">
         {number}
       </div>
 
@@ -931,7 +931,7 @@ function JourneyItem({
 
 function StepIcon({ icon: Icon }) {
   return (
-    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D4A72C]/10 text-[#D4A72C]">
+    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/10 text-gold">
       <Icon className="h-7 w-7" />
     </div>
   );
@@ -946,7 +946,7 @@ function AddressField({
 }) {
   return (
     <div>
-      <label className="text-sm font-bold text-[#172554]">
+      <label className="text-sm font-bold text-navy">
         {label}
       </label>
 
@@ -955,7 +955,7 @@ function AddressField({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-[#111827] outline-none transition focus:border-[#D4A72C] focus:ring-4 focus:ring-[#D4A72C]/10"
+        className="mt-2 w-full rounded-2xl border border-[#D1D5DB] bg-white px-5 py-4 text-charcoal outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/10"
       />
     </div>
   );
@@ -967,11 +967,11 @@ function MiniFeature({
 }) {
   return (
     <div className="rounded-2xl border border-[#E5E7EB] bg-white p-4">
-      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#172554] text-xs font-black text-white">
+      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-xs font-black text-white">
         {number}
       </div>
 
-      <p className="mt-3 text-sm font-bold text-[#172554]">
+      <p className="mt-3 text-sm font-bold text-navy">
         {text}
       </p>
     </div>

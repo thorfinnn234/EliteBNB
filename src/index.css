@@ -1,17 +1,115 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+@import "./styles/components.css";
 
-@theme {
+/*
+ * EliteBNB design tokens: the single source of truth for the theme.
+ *
+ * Colours live in Tailwind's --color-* namespace so they are usable both as
+ * CSS variables (var(--color-navy)) and as utilities (text-navy, bg-ivory/60).
+ * `static` keeps every variable in the output even when no utility uses it,
+ * because the page stylesheets reference them directly.
+ *
+ * Older per-area names (--guest-navy, --host-gold, --user-ivory, ...) remain
+ * defined in their own files as aliases that point back to these tokens.
+ */
+@theme static {
+  /* Brand palette */
+  --color-navy: #172554;
+  --color-navy-light: #263c69;
+  --color-navy-deep: #0f1e46;
+  --color-gold: #d4a72c;
+  --color-gold-deep: #8a6500; /* gold for text: 5:1 on ivory, AA compliant */
+  --color-ivory: #faf9f6;
+  --color-stone: #f0e8db;
+  --color-mist: #e7edf2;
+  --color-charcoal: #111827;
+  --color-slate: #64748b;
+  --color-white: #ffffff;
+
+  /* Surfaces */
+  --color-surface-warm: #fffefb;
+  --color-cream: #fffaf0;
+
+  /* Feedback */
+  --color-error: #991b1b;
+  --color-error-soft: #fff1f2;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-success: #166534;
+  --color-success-soft: #f0fdf4;
+
+  /* Legacy aliases kept so existing utilities (bg-canvas, text-ink) still work */
+  --color-canvas: var(--color-ivory);
+  --color-ink: var(--color-charcoal);
+
+  /* Fonts */
   --font-body: "Inter", system-ui, sans-serif;
   --font-heading: "Inter", system-ui, sans-serif;
-  --color-canvas: #FAF9F6;
-  --color-ink: #111827;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Manrope", system-ui, sans-serif;
 }
 
 @layer base {
   :root {
+    /* Fonts (legacy names used across page stylesheets) */
     --elite-font-display: "Cormorant Garamond", Georgia, serif;
     --elite-font-ui: "Manrope", system-ui, sans-serif;
+    --elite-font-body: "Inter", system-ui, sans-serif;
+
+    /* Radius scale */
+    --elite-radius-sm: 8px;
+    --elite-radius-md: 12px;
+    --elite-radius-lg: 16px;
+    --elite-radius-xl: 24px;
+    --elite-radius-full: 999px;
+
+    /* Spacing: 4px base, 8px rhythm */
+    --elite-space-1: 0.25rem; /* 4px */
+    --elite-space-2: 0.5rem; /* 8px */
+    --elite-space-3: 0.75rem; /* 12px */
+    --elite-space-4: 1rem; /* 16px */
+    --elite-space-5: 1.25rem; /* 20px */
+    --elite-space-6: 1.5rem; /* 24px */
+    --elite-space-7: 1.75rem; /* 28px */
+    --elite-space-8: 2rem; /* 32px */
+    --elite-space-9: 2.25rem; /* 36px */
+    --elite-space-10: 2.5rem; /* 40px */
+    --elite-space-11: 2.75rem; /* 44px */
+    --elite-space-12: 3rem; /* 48px */
+    --elite-space-14: 3.5rem; /* 56px */
+    --elite-space-16: 4rem; /* 64px */
+    --elite-space-20: 5rem; /* 80px */
+    --elite-space-24: 6rem; /* 96px */
+    --elite-space-32: 8rem; /* 128px */
+
+    /* Shadows: warm umber tint, layered and soft, never pure black */
+    --elite-shadow-subtle:
+      0 1px 2px rgba(70, 52, 25, 0.04),
+      0 4px 12px rgba(70, 52, 25, 0.04);
+    --elite-shadow-card:
+      0 2px 6px rgba(70, 52, 25, 0.04),
+      0 14px 32px rgba(70, 52, 25, 0.07);
+    --elite-shadow-raised:
+      0 8px 20px rgba(70, 52, 25, 0.08),
+      0 28px 64px rgba(70, 52, 25, 0.14);
+
+    /* Type scale */
+    --elite-text-display: clamp(3rem, 6vw, 5.5rem);
+    --elite-text-h1: clamp(2.15rem, 3.2vw, 3.35rem);
+    --elite-text-h2: clamp(1.75rem, 2.6vw, 2.35rem);
+    --elite-text-h3: 1.5rem;
+    --elite-text-h4: 1.25rem;
+    --elite-text-body: 1rem;
+    --elite-text-small: 0.875rem;
+    --elite-text-label: 0.75rem; /* floor for UI text: nothing smaller than 12px */
+
+    /* Focus and motion */
+    --elite-focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-navy);
+    --elite-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --elite-duration-fast: 150ms;
+    --elite-duration: 200ms;
+    --elite-duration-slow: 250ms;
   }
 
   body {

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CloudOff, Compass } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import BookingSearchBar from "../../components/public/BookingSearchBar";
@@ -361,15 +361,53 @@ function CuratedScene({ properties, state }) {
 
       <div className="elite-home__property-grid" data-home-reveal>
         {state.isLoading ? (
-          <p role="status">Loading available stays...</p>
+          <>
+            <span className="sr-only" role="status">
+              Loading available stays...
+            </span>
+            {[0, 1, 2].map((item) => (
+              <div
+                key={item}
+                className="elite-home__property-skeleton"
+                aria-hidden="true"
+              >
+                <span className="elite-skeleton elite-skeleton--block" />
+                <span className="elite-skeleton elite-skeleton--title" />
+                <span className="elite-skeleton elite-skeleton--text" />
+              </div>
+            ))}
+          </>
         ) : state.error ? (
-          <p role="alert">We couldn&apos;t load available stays right now.</p>
+          <div className="elite-empty elite-home__property-state" role="alert">
+            <span className="elite-empty__icon" aria-hidden="true">
+              <CloudOff size={20} />
+            </span>
+            <h3 className="elite-empty__title">Stays are resting for a moment</h3>
+            <p className="elite-empty__text">
+              We couldn&apos;t load available stays right now. Please refresh the
+              page or browse the full collection.
+            </p>
+            <div className="elite-empty__actions">
+              <Link className="elite-btn elite-btn--secondary" to="/search">
+                Browse all stays
+              </Link>
+            </div>
+          </div>
         ) : properties.length ? (
           properties.map((property) => (
             <PropertyCard key={property.id} {...property} />
           ))
         ) : (
-          <p>No active stays are available right now.</p>
+          <div className="elite-empty elite-home__property-state">
+            <span className="elite-empty__icon" aria-hidden="true">
+              <Compass size={20} />
+            </span>
+            <h3 className="elite-empty__title">New residences are on the way</h3>
+            <p className="elite-empty__text">
+              No active stays are available right now. Check back soon as hosts
+              complete their verification.
+            </p>
+          </div>
         )}
       </div>
     </section>

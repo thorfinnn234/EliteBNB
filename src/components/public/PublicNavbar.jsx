@@ -160,7 +160,7 @@ export default function PublicNavbar() {
         <Link className="elite-public-nav__login" to="/login">
           Login
         </Link>
-        <Link className="elite-public-nav__start" to="/register">
+        <Link className="elite-btn elite-btn--primary elite-public-nav__start" to="/register">
           Get started
         </Link>
       </div>
@@ -219,7 +219,7 @@ export default function PublicNavbar() {
             Login
           </Link>
           <Link
-            className="elite-public-nav__mobile-start"
+            className="elite-btn elite-btn--primary elite-public-nav__mobile-start"
             to="/register"
             onClick={closeMenu}
             tabIndex={mobileLinkTabIndex}

@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import AdminLayout from "../layouts/AdminLayout";
 import HostLayout from "../layouts/HostLayout";
 import PublicLayout from "../layouts/PublicLayout";
@@ -138,14 +138,23 @@ function DevUserPreviewPage({
  */
 function NotFound() {
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-8">
-      <div className="mx-auto max-w-3xl rounded-2xl border border-[#E5E7EB] bg-white p-6">
-        <h1 className="text-2xl font-extrabold text-[#172554]">
-          Page not found
-        </h1>
-        <p className="mt-3 text-[#64748B]">
-          The requested route does not exist.
+    <section className="grid min-h-screen place-items-center bg-ivory px-5 py-12">
+      <div className="elite-empty w-full max-w-xl">
+        <p className="m-0 font-ui text-xs font-extrabold uppercase tracking-[0.18em] text-gold-deep">
+          404
         </p>
+        <h1 className="elite-empty__title">Page not found</h1>
+        <p className="elite-empty__text">
+          The page you were looking for doesn&apos;t exist or has moved.
+        </p>
+        <div className="elite-empty__actions">
+          <Link className="elite-btn elite-btn--primary" to="/">
+            Return home
+          </Link>
+          <Link className="elite-btn elite-btn--secondary" to="/search">
+            Browse stays
+          </Link>
+        </div>
       </div>
     </section>
   );

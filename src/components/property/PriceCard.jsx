@@ -9,17 +9,17 @@ export default function PriceCard({
   return (
     <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-md">
       <p className="text-lg">
-        <span className="text-2xl font-bold text-[#172554]">{price}</span>
-        <span className="text-[#64748B]"> / night</span>
+        <span className="text-2xl font-bold text-navy">{price}</span>
+        <span className="text-slate"> / night</span>
       </p>
 
       <div className="mt-5 space-y-3 text-sm">
         <div className="flex justify-between">
-          <span className="text-[#64748B]">{price} × {nights} nights</span>
+          <span className="text-slate">{price} × {nights} nights</span>
           <span>—</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#64748B]">Service fees</span>
+          <span className="text-slate">Service fees</span>
           <span>{fees}</span>
         </div>
         <div className="flex justify-between border-t border-[#E5E7EB] pt-3 font-bold">

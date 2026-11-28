@@ -54,7 +54,7 @@ function HostMobileNavAction({
           </span>
         ) : null}
       </span>
-      <span>{item.label}</span>
+      <span>{item.shortLabel ?? item.label}</span>
     </>
   );
 

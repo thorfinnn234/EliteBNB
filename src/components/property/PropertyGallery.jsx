@@ -11,7 +11,7 @@ export default function PropertyGallery({ images = [] }) {
           {image ? (
             <img src={image} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="h-full min-h-40 w-full bg-gradient-to-br from-[#172554]/80 to-[#D4A72C]/70" />
+            <div className="h-full min-h-40 w-full bg-gradient-to-br from-navy/80 to-gold/70" />
           )}
         </div>
       ))}

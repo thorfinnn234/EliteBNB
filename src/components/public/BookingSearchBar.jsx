@@ -113,7 +113,7 @@ export default function BookingSearchBar({ compact = false, label = "Search stay
         />
       </label>
 
-      <button type="submit" className="elite-booking-bar__button">
+      <button type="submit" className="elite-btn elite-btn--primary elite-booking-bar__button">
         <Search size={17} aria-hidden="true" />
         <span>Search</span>
       </button>

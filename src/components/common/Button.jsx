@@ -12,15 +12,15 @@ export default function Button({
 
   const variants = {
     primary:
-      "bg-[#172554] text-white hover:bg-[#1E3A8A] focus:ring-[#172554]",
+      "bg-navy text-white hover:bg-[#1E3A8A] focus:ring-navy",
     secondary:
-      "bg-[#D4A72C] text-[#172554] hover:bg-[#C39722] focus:ring-[#D4A72C]",
+      "bg-gold text-navy hover:bg-[#C39722] focus:ring-gold",
     outline:
-      "border border-[#172554] bg-white text-[#172554] hover:bg-[#F8FAFC] focus:ring-[#172554]",
+      "border border-navy bg-white text-navy hover:bg-[#F8FAFC] focus:ring-navy",
     ghost:
-      "bg-transparent text-[#172554] hover:bg-[#172554]/5 focus:ring-[#172554]",
+      "bg-transparent text-navy hover:bg-navy/5 focus:ring-navy",
     danger:
-      "bg-[#DC2626] text-white hover:bg-[#B91C1C] focus:ring-[#DC2626]",
+      "bg-danger text-white hover:bg-danger-hover focus:ring-danger",
   };
 
   const sizes = {

@@ -42,7 +42,7 @@ export default function PublicLayout({ children }) {
   }, [location.hash]);
 
   return (
-    <div className="elite-public-layout min-h-screen bg-[#FAF9F6]">
+    <div className="elite-public-layout min-h-screen bg-ivory">
       <PublicNavbar />
       {children}
       <PublicFooter />

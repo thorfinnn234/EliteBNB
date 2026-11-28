@@ -8,9 +8,9 @@ export default function EmptyState({
 }) {
   return (
     <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center">
-      <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#D4A72C]/15" />
-      <h3 className="text-lg font-bold text-[#111827]">{title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-sm text-[#64748B]">
+      <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-gold/15" />
+      <h3 className="text-lg font-bold text-charcoal">{title}</h3>
+      <p className="mx-auto mt-2 max-w-md text-sm text-slate">
         {description}
       </p>
 

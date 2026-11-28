@@ -6,7 +6,7 @@ export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6]">
+    <div className="min-h-screen bg-ivory">
       
       <div
         className={`fixed inset-0 z-40 bg-black/40 transition-opacity lg:hidden ${
@@ -37,16 +37,16 @@ export default function App() {
         {/* <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
-              <p className="text-sm font-medium text-[#64748B]">Trips</p>
-              <h1 className="mt-2 text-2xl font-extrabold text-[#172554]">4</h1>
+              <p className="text-sm font-medium text-slate">Trips</p>
+              <h1 className="mt-2 text-2xl font-extrabold text-navy">4</h1>
             </section>
             <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
-              <p className="text-sm font-medium text-[#64748B]">Wishlist</p>
-              <h1 className="mt-2 text-2xl font-extrabold text-[#172554]">12</h1>
+              <p className="text-sm font-medium text-slate">Wishlist</p>
+              <h1 className="mt-2 text-2xl font-extrabold text-navy">12</h1>
             </section>
             <section className="rounded-xl border border-[#E5E7EB] bg-white p-5 sm:col-span-2 xl:col-span-1">
-              <p className="text-sm font-medium text-[#64748B]">Messages</p>
-              <h1 className="mt-2 text-2xl font-extrabold text-[#172554]">3</h1>
+              <p className="text-sm font-medium text-slate">Messages</p>
+              <h1 className="mt-2 text-2xl font-extrabold text-navy">3</h1>
             </section>
           </div>
         </main> */}

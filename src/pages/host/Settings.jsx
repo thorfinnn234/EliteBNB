@@ -86,16 +86,16 @@ export default function Settings() {
   const pendingPane = pendingSettings[activeTab];
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+    <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
             CONFIGURATION
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
             Settings
           </h1>
-          <p className="mt-2 max-w-2xl text-[#64748B]">
+          <p className="mt-2 max-w-2xl text-slate">
             Review Host workspace preferences. Account-level settings are
             marked as unavailable until the backend provides a real persistence
             contract.
@@ -110,8 +110,8 @@ export default function Settings() {
               onClick={() => setActiveTab(id)}
               className={`flex items-center gap-2 border-b-2 px-4 py-3 font-medium transition ${
                 activeTab === id
-                  ? "border-[#D4A72C] text-[#D4A72C]"
-                  : "border-transparent text-[#64748B] hover:text-[#172554]"
+                  ? "border-gold text-gold"
+                  : "border-transparent text-slate hover:text-navy"
               }`}
             >
               <Icon size={18} aria-hidden="true" />
@@ -122,17 +122,17 @@ export default function Settings() {
 
         {pendingPane ? (
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-            <div className="flex gap-3 rounded-xl border border-[#D4A72C]/30 bg-[#FAF9F6] p-4">
+            <div className="flex gap-3 rounded-xl border border-gold/30 bg-ivory p-4">
               <AlertCircle
                 size={20}
-                className="mt-0.5 shrink-0 text-[#D4A72C]"
+                className="mt-0.5 shrink-0 text-gold"
                 aria-hidden="true"
               />
               <div>
-                <h2 className="font-bold text-[#172554]">
+                <h2 className="font-bold text-navy">
                   {pendingPane.title}
                 </h2>
-                <p className="mt-1 text-sm leading-6 text-[#64748B]">
+                <p className="mt-1 text-sm leading-6 text-slate">
                   {pendingPane.summary}
                 </p>
               </div>
@@ -144,8 +144,8 @@ export default function Settings() {
                   key={label}
                   className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F1F5F9] pb-3 last:border-0"
                 >
-                  <p className="font-medium text-[#172554]">{label}</p>
-                  <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                  <p className="font-medium text-navy">{label}</p>
+                  <span className="rounded-full border border-[#E5E7EB] bg-ivory px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-slate">
                     Coming later
                   </span>
                 </div>
@@ -156,10 +156,10 @@ export default function Settings() {
 
         {activeTab === "preferences" ? (
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-[#172554]">
+            <h2 className="text-lg font-bold text-navy">
               Presentation preferences
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#64748B]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate">
               These controls are temporary frontend preferences for this screen.
               They are not saved to the Host account until a settings API is
               available.
@@ -167,7 +167,7 @@ export default function Settings() {
 
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-[#64748B]">
+                <span className="mb-2 block text-sm font-medium text-slate">
                   Language
                 </span>
                 <select
@@ -178,7 +178,7 @@ export default function Settings() {
                       event.target.value,
                     )
                   }
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-navy focus:border-gold focus:outline-none"
                 >
                   {presentationPreferenceOptions.language.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -189,7 +189,7 @@ export default function Settings() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-[#64748B]">
+                <span className="mb-2 block text-sm font-medium text-slate">
                   Currency display
                 </span>
                 <select
@@ -200,7 +200,7 @@ export default function Settings() {
                       event.target.value,
                     )
                   }
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-navy focus:border-gold focus:outline-none"
                 >
                   {presentationPreferenceOptions.currency.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -218,14 +218,14 @@ export default function Settings() {
             <div className="flex gap-3">
               <AlertCircle
                 size={20}
-                className="mt-0.5 shrink-0 text-[#D4A72C]"
+                className="mt-0.5 shrink-0 text-gold"
                 aria-hidden="true"
               />
               <div>
-                <h2 className="text-lg font-bold text-[#172554]">
+                <h2 className="text-lg font-bold text-navy">
                   Payout settings need backend support
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#64748B]">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-slate">
                   EliteBNB does not currently expose a Host payout-settings
                   contract here, so bank accounts, payment methods, add/remove
                   actions, and save controls are intentionally not displayed.

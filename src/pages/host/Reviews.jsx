@@ -84,7 +84,7 @@ export default function Reviews() {
         size={16}
         className={
           index < rating
-            ? "fill-[#D4A72C] text-[#D4A72C]"
+            ? "fill-gold text-gold"
             : "text-[#E5E7EB]"
         }
       />
@@ -128,16 +128,16 @@ export default function Reviews() {
   };
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+    <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
             FEEDBACK
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
             Reviews
           </h1>
-          <p className="mt-2 text-[#64748B]">
+          <p className="mt-2 text-slate">
             See what guests are saying about your properties.
           </p>
         </div>
@@ -150,43 +150,43 @@ export default function Reviews() {
           <>
             <div className="mb-8 grid gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-                <p className="text-sm font-medium text-[#64748B]">
+                <p className="text-sm font-medium text-slate">
                   Overall Rating
                 </p>
                 <div className="mt-4">
                   <div className="flex items-end gap-2">
-                    <span className="text-5xl font-bold text-[#172554]">
+                    <span className="text-5xl font-bold text-navy">
                       {isLoading ? "-" : averageRating.toFixed(1)}
                     </span>
                     <div className="mb-1 flex gap-1">
                       {renderStars(Math.round(averageRating))}
                     </div>
                   </div>
-                  <p className="mt-2 text-sm text-[#64748B]">
+                  <p className="mt-2 text-sm text-slate">
                     Based on {isLoading ? "-" : totalReviews} reviews
                   </p>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-                <p className="mb-4 text-sm font-medium text-[#64748B]">
+                <p className="mb-4 text-sm font-medium text-slate">
                   Rating Distribution
                 </p>
                 <div className="space-y-3">
                   {[5, 4, 3, 2, 1].map((rating) => (
                     <div key={rating} className="flex items-center gap-3">
-                      <span className="w-8 text-sm font-medium text-[#172554]">
+                      <span className="w-8 text-sm font-medium text-navy">
                         {rating}⭐
                       </span>
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E5E7EB]">
                         <div
-                          className="h-full bg-[#D4A72C]"
+                          className="h-full bg-gold"
                           style={{
                             width: `${totalReviews ? (distribution[rating] / totalReviews) * 100 : 0}%`,
                           }}
                         />
                       </div>
-                      <span className="text-sm text-[#64748B]">
+                      <span className="text-sm text-slate">
                         {isLoading ? "-" : distribution[rating]}
                       </span>
                     </div>
@@ -198,12 +198,12 @@ export default function Reviews() {
             <div className="rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
               <div className="border-b border-[#E5E7EB] p-6">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <h2 className="font-bold text-[#172554]">Guest Reviews</h2>
+                  <h2 className="font-bold text-navy">Guest Reviews</h2>
                   <div className="flex gap-3">
                     <select
                       value={sortBy}
                       onChange={(event) => setSortBy(event.target.value)}
-                      className="rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                      className="pr-10 rounded-lg border border-[#E5E7EB] bg-ivory px-3 py-2 text-sm text-navy focus:border-gold focus:outline-none"
                     >
                       <option value="recent">Most Recent</option>
                       <option value="rating-high">Highest Rated</option>
@@ -212,7 +212,7 @@ export default function Reviews() {
                     <select
                       value={filterRating}
                       onChange={(event) => setFilterRating(event.target.value)}
-                      className="rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                      className="pr-10 rounded-lg border border-[#E5E7EB] bg-ivory px-3 py-2 text-sm text-navy focus:border-gold focus:outline-none"
                     >
                       <option value="all">All Ratings</option>
                       {[5, 4, 3, 2, 1].map((rating) => (
@@ -226,17 +226,17 @@ export default function Reviews() {
               </div>
 
               {isLoading ? (
-                <div className="p-10 text-center text-sm text-[#64748B]">
+                <div className="p-10 text-center text-sm text-slate">
                   Loading guest reviews...
                 </div>
               ) : displayedReviews.length === 0 ? (
                 <div className="p-10 text-center">
-                  <h3 className="font-semibold text-[#172554]">
+                  <h3 className="font-semibold text-navy">
                     {totalReviews
                       ? "No reviews match this filter"
                       : "No guest reviews yet"}
                   </h3>
-                  <p className="mt-2 text-sm text-[#64748B]">
+                  <p className="mt-2 text-sm text-slate">
                     {totalReviews
                       ? "Try selecting a different rating."
                       : "Reviews will appear here after completed guest stays."}
@@ -254,27 +254,27 @@ export default function Reviews() {
                             className="h-12 w-12 shrink-0 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#D4A72C] to-[#b88d1d] text-sm font-bold text-white">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold to-[#b88d1d] text-sm font-bold text-white">
                             {getInitials(review.guestName)}
                           </div>
                         )}
                         <div className="flex-1">
                           <div className="flex items-start justify-between gap-4">
                             <div>
-                              <h3 className="font-semibold text-[#172554]">
+                              <h3 className="font-semibold text-navy">
                                 {review.guestName || "Guest"}
                               </h3>
                               <div className="mt-1 flex items-center gap-2">
                                 <div className="flex gap-1">
                                   {renderStars(review.rating)}
                                 </div>
-                                <span className="text-xs text-[#64748B]">
+                                <span className="text-xs text-slate">
                                   {review.rating} out of 5
                                 </span>
                               </div>
                             </div>
                             <div className="text-right">
-                              <p className="flex items-center gap-1 text-xs text-[#64748B]">
+                              <p className="flex items-center gap-1 text-xs text-slate">
                                 <Calendar size={12} />
                                 {formatDate(review.createdAt)}
                               </p>
@@ -288,8 +288,8 @@ export default function Reviews() {
                           </p>
 
                           {review.hostResponse ? (
-                            <div className="mt-4 border-l-2 border-[#D4A72C] pl-4">
-                              <p className="text-xs font-semibold uppercase tracking-wide text-[#D4A72C]">
+                            <div className="mt-4 border-l-2 border-gold pl-4">
+                              <p className="text-xs font-semibold uppercase tracking-wide text-gold">
                                 Your response
                               </p>
                               <p className="mt-1 text-sm text-[#475569]">
@@ -305,7 +305,7 @@ export default function Reviews() {
                                 }
                                 rows={3}
                                 placeholder="Write a response to your guest"
-                                className="w-full rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] p-3 text-sm text-[#172554] focus:border-[#D4A72C] focus:outline-none"
+                                className="w-full rounded-lg border border-[#E5E7EB] bg-ivory p-3 text-sm text-navy focus:border-gold focus:outline-none"
                               />
                               {responseError && (
                                 <p className="mt-2 text-sm text-red-600">
@@ -317,7 +317,7 @@ export default function Reviews() {
                                   type="button"
                                   onClick={() => submitResponse(review.id)}
                                   disabled={isSubmitting}
-                                  className="rounded-lg bg-[#172554] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                                  className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                   {isSubmitting
                                     ? "Submitting..."
@@ -327,7 +327,7 @@ export default function Reviews() {
                                   type="button"
                                   onClick={() => setRespondingTo(null)}
                                   disabled={isSubmitting}
-                                  className="rounded-lg border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-[#64748B]"
+                                  className="rounded-lg border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-slate"
                                 >
                                   Cancel
                                 </button>
@@ -337,7 +337,7 @@ export default function Reviews() {
                             <button
                               type="button"
                               onClick={() => startResponse(review)}
-                              className="mt-3 text-sm font-medium text-[#D4A72C] hover:underline"
+                              className="mt-3 text-sm font-medium text-gold hover:underline"
                             >
                               Respond
                             </button>

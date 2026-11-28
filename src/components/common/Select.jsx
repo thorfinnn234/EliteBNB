@@ -20,7 +20,7 @@ export default function Select({
         id={inputId}
         {...props}
         className={`w-full rounded-xl border bg-white px-4 py-3 outline-none ${
-          error ? "border-[#DC2626]" : "border-[#E5E7EB] focus:border-[#172554]"
+          error ? "border-danger" : "border-[#E5E7EB] focus:border-navy"
         } ${className}`}
       >
         {options.map((option) => (
@@ -30,7 +30,7 @@ export default function Select({
         ))}
       </select>
 
-      {error && <p className="mt-1 text-sm text-[#DC2626]">{error}</p>}
+      {error && <p className="mt-1 text-sm text-danger">{error}</p>}
     </div>
   );
 }

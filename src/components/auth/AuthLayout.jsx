@@ -18,6 +18,7 @@ export default function AuthLayout({
   visualDetails = defaultVisualDetails,
   visualImage = authImage,
   visualAlt = "EliteBNB architectural residence",
+  visualPosition = "center",
   variant = "default",
   showBrand = false,
 }) {
@@ -37,48 +38,15 @@ export default function AuthLayout({
         </section>
 
         <section className="elite-auth__visual-panel" aria-label="EliteBNB residence preview">
-          <svg width="0" height="0" className="elite-auth__clip" aria-hidden="true">
-            <defs>
-              <clipPath id="authImageClip" clipPathUnits="objectBoundingBox">
-                <path
-                  d="
-                    M 0.18 0
-                    L 0.92 0
-                    Q 1 0 1 0.08
-
-                    L 1 0.80
-
-                    Q 1 0.86 0.94 0.86
-
-                    L 0.90 0.86
-
-                    Q 0.84 0.86 0.84 0.92
-
-                    Q 0.84 1 0.76 1
-
-                    L 0.08 1
-
-                    Q 0 1 0 0.92
-
-                    L 0 0.18
-
-                    Q 0 0.12 0.06 0.12
-
-                    L 0.10 0.12
-
-                    Q 0.16 0.12 0.16 0.06
-
-                    Q 0.16 0 0.18 0
-
-                    Z
-                  "
-                />
-              </clipPath>
-            </defs>
-          </svg>
 
           <div className="elite-auth__visual-frame">
-            <img src={visualImage} alt={visualAlt} />
+            <img
+              src={visualImage}
+              alt={visualAlt}
+              style={{ objectPosition: visualPosition }}
+              decoding="async"
+              fetchPriority="high"
+            />
             <span className="elite-auth__visual-shade" aria-hidden="true" />
             <div className="elite-auth__visual-copy">
               <p>{eyebrow}</p>

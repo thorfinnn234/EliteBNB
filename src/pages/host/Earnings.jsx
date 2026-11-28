@@ -47,9 +47,9 @@ export default function Earnings() {
 
   if (loading) {
     return (
-      <section className="min-h-[50vh] bg-[#FAF9F6] p-8">
+      <section className="min-h-[50vh] bg-ivory p-8">
         <div className="mx-auto max-w-6xl">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center text-[#64748B]">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center text-slate">
             Loading earnings...
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function Earnings() {
 
   if (error) {
     return (
-      <section className="min-h-[50vh] bg-[#FAF9F6] p-8">
+      <section className="min-h-[50vh] bg-ivory p-8">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
             {error}
@@ -97,26 +97,26 @@ export default function Earnings() {
   ];
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-5 md:p-8">
+    <section className="min-h-screen bg-ivory p-5 md:p-8">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
             HOST
           </p>
 
-          <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
             Earnings
           </h1>
 
-          <p className="mt-2 max-w-2xl text-[#64748B]">
+          <p className="mt-2 max-w-2xl text-slate">
             Track revenue generated from your EliteBNB
             properties and reservations.
           </p>
         </div>
 
         {/* Main earnings */}
-        <div className="mb-6 overflow-hidden rounded-2xl bg-[#172554] p-7 text-white shadow-sm md:p-8">
+        <div className="mb-6 overflow-hidden rounded-2xl bg-navy p-7 text-white shadow-sm md:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-sm font-medium text-white/70">
@@ -149,16 +149,16 @@ export default function Earnings() {
                 className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF9F6] text-[#172554]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ivory text-navy">
                     <Icon size={21} />
                   </div>
                 </div>
 
-                <p className="mt-5 text-sm font-medium text-[#64748B]">
+                <p className="mt-5 text-sm font-medium text-slate">
                   {stat.title}
                 </p>
 
-                <p className="mt-1 text-2xl font-extrabold text-[#172554]">
+                <p className="mt-1 text-2xl font-extrabold text-navy">
                   {stat.value}
                 </p>
 
@@ -175,16 +175,16 @@ export default function Earnings() {
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-[#64748B]">
+                <p className="text-sm font-medium text-slate">
                   Total reservations
                 </p>
 
-                <p className="mt-2 text-3xl font-extrabold text-[#172554]">
+                <p className="mt-2 text-3xl font-extrabold text-navy">
                   {earnings?.totalReservations ?? 0}
                 </p>
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF9F6] text-[#D4A72C]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ivory text-gold">
                 <CalendarDays size={23} />
               </div>
             </div>
@@ -193,16 +193,16 @@ export default function Earnings() {
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-[#64748B]">
+                <p className="text-sm font-medium text-slate">
                   Completed reservations
                 </p>
 
-                <p className="mt-2 text-3xl font-extrabold text-[#172554]">
+                <p className="mt-2 text-3xl font-extrabold text-navy">
                   {earnings?.completedReservations ?? 0}
                 </p>
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF9F6] text-[#D4A72C]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ivory text-gold">
                 <CircleCheckBig size={23} />
               </div>
             </div>
@@ -212,11 +212,11 @@ export default function Earnings() {
         {/* Revenue breakdown */}
         <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
           <div className="mb-6">
-            <h2 className="text-xl font-bold text-[#172554]">
+            <h2 className="text-xl font-bold text-navy">
               Revenue breakdown
             </h2>
 
-            <p className="mt-1 text-sm text-[#64748B]">
+            <p className="mt-1 text-sm text-slate">
               Current reservation revenue by booking status.
             </p>
           </div>
@@ -252,11 +252,11 @@ function RevenueRow({ label, amount = 0 }) {
 
   return (
     <div className="flex items-center justify-between py-4">
-      <span className="text-sm font-medium text-[#64748B]">
+      <span className="text-sm font-medium text-slate">
         {label}
       </span>
 
-      <span className="font-bold text-[#172554]">
+      <span className="font-bold text-navy">
         {formattedAmount}
       </span>
     </div>

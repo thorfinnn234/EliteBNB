@@ -399,7 +399,7 @@ export function HostDashboardView({
               type="button"
               onClick={() => onNavigate("/host/reservations")}
             >
-              Open reservation desk
+              Reservation desk
               <ArrowRight size={15} strokeWidth={1.9} />
             </button>
           </aside>

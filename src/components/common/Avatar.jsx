@@ -23,7 +23,7 @@ export default function Avatar({
 
   return (
     <div
-      className={`${sizes[size]} grid place-items-center rounded-full bg-[#172554] font-bold text-white ${className}`}
+      className={`${sizes[size]} grid place-items-center rounded-full bg-navy font-bold text-white ${className}`}
     >
       {name?.slice(0, 2).toUpperCase()}
     </div>

@@ -1,53 +1,44 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout";
+import AuthRecoveryRestart from "../../components/auth/AuthRecoveryRestart";
 import { authService } from "../../services/authService";
+import { getApiErrorMessage } from "../../services/getApiErrorMessage";
 
+const MIN_PASSWORD_LENGTH = 8;
+
+/**
+ * Final step of password recovery. The verified code arrives through router
+ * state (older links may still carry it as a query param).
+ */
 export default function ResetPassword() {
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const navigate = useNavigate();
-  const email = searchParams.get("email");
-  const code = searchParams.get("code");
+  const email = searchParams.get("email")?.trim() ?? "";
+  const code = location.state?.code ?? searchParams.get("code") ?? "";
 
   if (!email || !code) {
-    return (
-      <AuthLayout>
-        <div className="text-center">
-          <p className="text-red-600">Invalid request. Please start over.</p>
-          <button
-            onClick={() => navigate("/forgot-password")}
-            className="mt-4 text-[#D4A72C]"
-          >
-            Back to Forgot Password
-          </button>
-        </div>
-      </AuthLayout>
-    );
+    return <AuthRecoveryRestart />;
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError("");
 
-    if (!password.trim()) {
-      setError("Password is required");
-      return;
-    }
-
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters");
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError("Passwords do not match.");
       return;
     }
 
@@ -59,83 +50,95 @@ export default function ResetPassword() {
         code,
         newPassword: password,
       });
-      navigate("/login?reset=success");
+      navigate("/login?reset=success", { replace: true });
     } catch (err) {
-      const message =
-        err.response?.data?.message || err.response?.data || "Failed to reset password";
-      setError(message);
+      setError(getApiErrorMessage(err, "We couldn't reset your password. Please try again."));
     } finally {
       setLoading(false);
     }
   };
 
+  const inputType = showPassword ? "text" : "password";
+
   return (
-    <AuthLayout>
-      <h1 className="font-[Manrope] text-2xl font-extrabold text-[#172554]">
-        Elite<span className="text-[#D4A72C]">BNB</span>
-      </h1>
+    <AuthLayout
+      showBrand
+      eyebrow="ACCOUNT RECOVERY"
+      visualTitle="A fresh key for your stays."
+      visualCopy="Choose a password you haven't used here before. You'll sign in with it right after."
+      visualDetails={["Secure reset", "Min. 8 characters", "Encrypted"]}
+    >
+      <div className="elite-auth-form">
+        <div className="elite-auth-form__intro">
+          <p className="elite-auth-form__eyebrow">NEW PASSWORD</p>
+          <h1>Choose a new password.</h1>
+          <p>Use at least {MIN_PASSWORD_LENGTH} characters.</p>
+        </div>
 
-      <div className="mt-10">
-        <h2 className="font-[Manrope] text-3xl font-bold text-[#111827]">
-          Create a new password
-        </h2>
+        <form onSubmit={handleSubmit} className="elite-auth-form__fields" noValidate>
+          <input type="email" name="email" autoComplete="username" value={email} readOnly hidden />
 
-        <p className="mt-2 text-sm text-[#64748B]">
-          Choose a secure password for your EliteBNB account.
+          <div className="elite-auth-form__field">
+            <label htmlFor="new-password">New password</label>
+            <div className="elite-auth-form__password">
+              <input
+                id="new-password"
+                type={inputType}
+                name="newPassword"
+                autoComplete="new-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="At least 8 characters"
+                className="elite-field elite-auth-form__input"
+                minLength={MIN_PASSWORD_LENGTH}
+                autoFocus
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                className="elite-auth-form__reveal"
+                aria-label={showPassword ? "Hide passwords" : "Show passwords"}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </div>
+
+          <div className="elite-auth-form__field">
+            <label htmlFor="confirm-password">Confirm password</label>
+            <input
+              id="confirm-password"
+              type={inputType}
+              name="confirmPassword"
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              placeholder="Repeat your new password"
+              className="elite-field elite-auth-form__input"
+              required
+            />
+          </div>
+
+          {error ? (
+            <p className="elite-auth-form__error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="elite-btn elite-btn--primary elite-btn--block elite-auth-form__submit"
+          >
+            {loading ? "Saving…" : "Reset password"}
+          </button>
+        </form>
+
+        <p className="elite-auth-form__switch">
+          Remember your password? <Link to="/login">Back to login</Link>
         </p>
       </div>
-
-      {error && (
-        <div className="mt-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="relative mt-8">
-          <input
-            type={showPassword ? "text" : "password"}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="New password"
-            className="h-12 w-full rounded-xl border border-[#E5E7EB] px-4 pr-12 outline-none focus:border-[#172554]"
-          />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
-          >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-          </button>
-        </div>
-
-        <div className="relative">
-          <input
-            type={showConfirmPassword ? "text" : "password"}
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Confirm password"
-            className="h-12 w-full rounded-xl border border-[#E5E7EB] px-4 pr-12 outline-none focus:border-[#172554]"
-          />
-
-          <button
-            type="button"
-            onClick={() => setShowConfirmPassword((prev) => !prev)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
-          >
-            {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-          </button>
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-5 h-12 w-full rounded-xl bg-[#172554] font-semibold text-white disabled:opacity-50"
-        >
-          {loading ? "Resetting..." : "Reset password"}
-        </button>
-      </form>
     </AuthLayout>
   );
 }

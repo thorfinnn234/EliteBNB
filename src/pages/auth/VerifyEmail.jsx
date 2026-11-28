@@ -79,82 +79,86 @@ export default function VerifyEmail() {
   };
 
   return (
-    <AuthLayout>
-      {/* LOGO */}
-      <h1 className="font-[Manrope] text-2xl font-extrabold text-[#172554]">
-        Elite<span className="text-[#D4A72C]">BNB</span>
-      </h1>
-
-      {/* HEADING */}
-      <div className="mt-10">
-        <h2 className="font-[Manrope] text-3xl font-bold text-[#111827]">
-          Verify your email
-        </h2>
-
-        <p className="mt-2 text-sm leading-6 text-[#64748B]">
-          We sent a 6-digit verification code to
-        </p>
-
-        {email && (
-          <p className="mt-1 text-sm font-semibold text-[#172554]">
-            {email}
+    <AuthLayout
+      showBrand
+      eyebrow="ALMOST IN"
+      visualTitle="One code from your first stay."
+      visualCopy="Confirming your email keeps bookings, messages and receipts going to the right place."
+      visualDetails={["Verified guests", "6-digit code", "10 minute window"]}
+    >
+      <div className="elite-auth-form">
+        <div className="elite-auth-form__intro">
+          <p className="elite-auth-form__eyebrow">VERIFY YOUR EMAIL</p>
+          <h1>Check your inbox.</h1>
+          <p>
+            We sent a 6-digit verification code
+            {email ? (
+              <>
+                {" "}to <strong>{email}</strong>
+              </>
+            ) : null}
+            .
           </p>
-        )}
+        </div>
+
+        <form onSubmit={handleSubmit} className="elite-auth-form__fields" noValidate>
+          <div className="elite-auth-form__field">
+            <label htmlFor="verification-code">Verification code</label>
+            <input
+              id="verification-code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]*"
+              maxLength={6}
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="000000"
+              className="elite-field elite-auth-form__input elite-auth-form__input--code"
+              autoFocus
+              required
+            />
+          </div>
+
+          {error ? (
+            <p className="elite-auth-form__error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          {resendSuccess ? (
+            <p className="elite-auth-form__notice" role="status">
+              {resendSuccess}
+            </p>
+          ) : null}
+
+          {resendError ? (
+            <p className="elite-auth-form__error" role="alert">
+              {resendError}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={loading || code.length !== 6}
+            className="elite-btn elite-btn--primary elite-btn--block elite-auth-form__submit"
+          >
+            {loading ? "Verifying…" : "Verify email"}
+          </button>
+        </form>
+
+        <p className="elite-auth-form__switch">
+          Didn't receive the code?{" "}
+          <button
+            type="button"
+            disabled={resendLoading || !email}
+            className="elite-auth-form__text-button"
+            onClick={handleResendVerification}
+          >
+            {resendLoading ? "Sending…" : "Resend code"}
+          </button>
+        </p>
       </div>
-
-      {/* FORM */}
-      <form onSubmit={handleSubmit} className="mt-8">
-        <input
-          type="text"
-          inputMode="numeric"
-          maxLength={6}
-          value={code}
-          onChange={(e) =>
-            setCode(e.target.value.replace(/\D/g, ""))
-          }
-          placeholder="000000"
-          className="h-14 w-full rounded-xl border border-[#E5E7EB] px-4 text-center text-xl tracking-[0.35em] outline-none transition focus:border-[#172554]"
-          required
-        />
-
-        {error && (
-          <p className="mt-3 text-sm text-[#DC2626]">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading || code.length !== 6}
-          className="mt-5 h-12 w-full rounded-xl bg-[#172554] font-semibold text-white transition hover:bg-[#1E3A8A] disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {loading ? "Verifying..." : "Verify email"}
-        </button>
-      </form>
-
-      <p className="mt-5 text-center text-sm text-[#64748B]">
-        Didn't receive the code?{" "}
-        <button
-          type="button"
-          disabled={resendLoading || !email}
-          className="font-semibold text-[#D4A72C] disabled:cursor-not-allowed disabled:opacity-50"
-          onClick={handleResendVerification}
-        >
-          {resendLoading ? "Sending..." : "Resend code"}
-        </button>
-      </p>
-
-      {resendSuccess ? (
-        <p className="mt-3 text-center text-sm text-green-700">
-          {resendSuccess}
-        </p>
-      ) : null}
-
-      {resendError ? (
-        <p className="mt-3 text-center text-sm text-[#DC2626]">
-          {resendError}
-        </p>
-      ) : null}
     </AuthLayout>
   );
 }

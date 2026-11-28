@@ -202,9 +202,9 @@ export default function HostListings() {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+      <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center text-[#64748B]">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center text-slate">
             Loading your listings...
           </div>
         </div>
@@ -213,19 +213,19 @@ export default function HostListings() {
   }
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+    <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
               HOST
             </p>
 
-            <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+            <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
               My Listings
             </h1>
 
-            <p className="mt-2 text-[#64748B]">
+            <p className="mt-2 text-slate">
               Manage and keep track of your properties.
             </p>
           </div>
@@ -233,7 +233,7 @@ export default function HostListings() {
           <button
             type="button"
             onClick={() => navigate("/host/listings/create")}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#D4A72C] px-5 py-3 font-semibold text-white transition hover:bg-[#b88d1d]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-white transition hover:bg-[#b88d1d]"
           >
             <Plus size={19} />
             Add Listing
@@ -248,29 +248,29 @@ export default function HostListings() {
 
         <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <p className="text-sm font-medium text-[#64748B]">Total Listings</p>
+            <p className="text-sm font-medium text-slate">Total Listings</p>
 
-            <p className="mt-2 text-3xl font-bold text-[#172554]">
+            <p className="mt-2 text-3xl font-bold text-navy">
               {listings.length}
             </p>
           </div>
 
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <p className="text-sm font-medium text-[#64748B]">
+            <p className="text-sm font-medium text-slate">
               Live Listings
             </p>
 
-            <p className="mt-2 text-3xl font-bold text-[#172554]">
+            <p className="mt-2 text-3xl font-bold text-navy">
               {liveListings}
             </p>
           </div>
 
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm sm:col-span-2 lg:col-span-1">
-            <p className="text-sm font-medium text-[#64748B]">
+            <p className="text-sm font-medium text-slate">
               Property Portfolio
             </p>
 
-            <p className="mt-2 text-3xl font-bold text-[#172554]">
+            <p className="mt-2 text-3xl font-bold text-navy">
               {listings.length}
             </p>
           </div>
@@ -289,17 +289,17 @@ export default function HostListings() {
                 placeholder="Search your listings..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] py-3 pl-11 pr-4 text-sm text-[#172554] outline-none transition focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-ivory py-3 pl-11 pr-4 text-sm text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20"
               />
             </div>
 
             <div className="flex items-center gap-2">
-              <SlidersHorizontal size={18} className="text-[#64748B]" />
+              <SlidersHorizontal size={18} className="text-slate" />
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#172554] outline-none focus:border-[#D4A72C]"
+                className="pr-10 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-navy outline-none focus:border-gold"
               >
                 <option value="All">All Listings</option>
                 <option value="LIVE">Live</option>
@@ -347,16 +347,16 @@ export default function HostListings() {
                   </div>
 
                   <div className="p-5">
-                    <h2 className="text-xl font-bold text-[#172554]">
+                    <h2 className="text-xl font-bold text-navy">
                       {listing.title}
                     </h2>
 
-                    <div className="mt-2 flex items-start gap-1 text-sm text-[#64748B]">
+                    <div className="mt-2 flex items-start gap-1 text-sm text-slate">
                       <MapPin size={16} className="mt-0.5 shrink-0" />
                       <span>{getLocation(listing)}</span>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-[#64748B]">
+                    <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate">
                       <span className="flex items-center gap-1">
                         <BedDouble size={16} />
                         {listing.bedrooms || 0} bedrooms
@@ -367,7 +367,7 @@ export default function HostListings() {
                       </span>
                     </div>
 
-                    <p className="mt-3 rounded-xl bg-[#FAF9F6] px-3 py-2 text-xs font-semibold text-[#64748B]">
+                    <p className="mt-3 rounded-xl bg-ivory px-3 py-2 text-xs font-semibold text-slate">
                       {visibility.note}
                     </p>
 
@@ -375,30 +375,30 @@ export default function HostListings() {
 
                     <div className="flex items-end justify-between">
                       <div>
-                        <span className="text-xl font-bold text-[#172554]">
+                        <span className="text-xl font-bold text-navy">
                           {formatPrice(listing.pricePerNight)}
                         </span>
 
-                        <span className="text-sm text-[#64748B]"> / night</span>
+                        <span className="text-sm text-slate"> / night</span>
                       </div>
 
-                      <span className="text-sm text-[#64748B]">
+                      <span className="text-sm text-slate">
                         Up to {listing.maxGuests || 0} guests
                       </span>
                     </div>
 
-                    <div className="mt-4 flex justify-end rounded-xl bg-[#FAF9F6] p-3 text-sm">
+                    <div className="mt-4 flex justify-end rounded-xl bg-ivory p-3 text-sm">
                       {publiclyVisible ? (
                         <button
                           type="button"
                           onClick={() => navigate(`/property/${listing.id}`)}
-                          className="flex items-center gap-1 font-semibold text-[#D4A72C] hover:underline"
+                          className="flex items-center gap-1 font-semibold text-gold hover:underline"
                         >
                           <Eye size={15} />
                           Public view
                         </button>
                       ) : (
-                        <span className="text-xs font-semibold text-[#64748B]">
+                        <span className="text-xs font-semibold text-slate">
                           Guest view unavailable until Live
                         </span>
                       )}
@@ -410,7 +410,7 @@ export default function HostListings() {
                         onClick={() =>
                           navigate(`/host/listings/${listing.id}/edit`)
                         }
-                        className="flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm font-semibold text-[#172554] transition hover:bg-[#FAF9F6]"
+                        className="flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm font-semibold text-navy transition hover:bg-ivory"
                       >
                         <Pencil size={16} />
                         Edit
@@ -458,15 +458,15 @@ export default function HostListings() {
           </div>
         ) : (
           <div className="rounded-2xl border border-[#E5E7EB] bg-white px-6 py-16 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FAF9F6]">
-              <Search size={25} className="text-[#D4A72C]" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ivory">
+              <Search size={25} className="text-gold" />
             </div>
 
-            <h2 className="mt-5 text-xl font-bold text-[#172554]">
+            <h2 className="mt-5 text-xl font-bold text-navy">
               No listings found
             </h2>
 
-            <p className="mt-2 text-sm text-[#64748B]">
+            <p className="mt-2 text-sm text-slate">
               {listings.length === 0
                 ? "You haven't created any listings yet."
                 : "Try changing your search or filter."}

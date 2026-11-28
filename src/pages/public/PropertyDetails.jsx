@@ -911,13 +911,14 @@ export default function PropertyDetails() {
             </div>
 
             <div className="elite-property-hero__actions">
-              <button type="button" onClick={handleShare}>
+              <button type="button" className="elite-btn elite-btn--secondary elite-btn--on-dark" onClick={handleShare}>
                 <Share2 size={17} aria-hidden="true" />
                 Share
               </button>
 
               <button
                 type="button"
+                className="elite-btn elite-btn--secondary elite-btn--on-dark"
                 onClick={toggleFavorite}
                 disabled={savingFavorite}
                 aria-pressed={saved}
@@ -1182,6 +1183,7 @@ function PropertyDetailsError({ error, isUserRoute, onNavigate }) {
         <h1>{error}</h1>
         <button
           type="button"
+          className="elite-btn elite-btn--primary"
           onClick={() => onNavigate(isUserRoute ? "/user/explore" : "/search")}
         >
           Back to discovery
@@ -1407,6 +1409,7 @@ function BookingPanel({
         <div className="elite-booking-panel__actions">
           <button
             type="button"
+            className="elite-btn elite-btn--secondary elite-btn--on-dark elite-btn--icon"
             onClick={onShare}
             aria-label="Share this property"
           >
@@ -1415,6 +1418,7 @@ function BookingPanel({
 
           <button
             type="button"
+            className="elite-btn elite-btn--secondary elite-btn--on-dark elite-btn--icon"
             onClick={onToggleFavorite}
             disabled={savingFavorite}
             aria-label={`${saved ? "Remove" : "Save"} this property`}
@@ -1512,7 +1516,7 @@ function BookingPanel({
         type="button"
         onClick={onReserve}
         disabled={bookingLoading}
-        className="elite-booking-panel__reserve"
+        className="elite-btn elite-btn--primary elite-btn--on-dark elite-btn--block elite-booking-panel__reserve"
       >
         {bookingLoading ? "Creating reservation..." : "Reserve"}
         {!bookingLoading ? <ChevronRight size={17} aria-hidden="true" /> : null}
@@ -1556,7 +1560,7 @@ function HostSummary({ isMessageLoading, property, onMessageHost }) {
         type="button"
         disabled={isMessageLoading}
         onClick={onMessageHost}
-        className="elite-property-host__message"
+        className="elite-btn elite-btn--primary elite-property-host__message"
       >
         <MessageCircle size={17} aria-hidden="true" />
         {isMessageLoading ? "Opening..." : "Message host"}
@@ -1655,7 +1659,7 @@ function ReviewsSection({
       <button
         type="button"
         onClick={onReviewIntent}
-        className="elite-property-reviews__write"
+        className="elite-btn elite-btn--secondary elite-property-reviews__write"
       >
         Write a review
         <ArrowRight size={15} aria-hidden="true" />
@@ -1689,7 +1693,7 @@ function ReviewDialog({
       >
         <button
           type="button"
-          className="elite-property-modal__close"
+          className="elite-btn elite-btn--secondary elite-btn--icon elite-btn--sm elite-property-modal__close"
           onClick={onClose}
           aria-label="Close review form"
         >
@@ -1708,7 +1712,7 @@ function ReviewDialog({
         ) : dialog.success ? (
           <>
             <p role="status">{dialog.success}</p>
-            <button type="button" onClick={onClose}>
+            <button type="button" className="elite-btn elite-btn--primary" onClick={onClose}>
               Close
             </button>
           </>
@@ -1735,6 +1739,7 @@ function ReviewDialog({
             <label>
               Comment
               <textarea
+                className="elite-field"
                 value={comment}
                 onChange={(event) => onCommentChange(event.target.value)}
                 rows={5}
@@ -1744,14 +1749,18 @@ function ReviewDialog({
 
             {dialog.error ? <p className="elite-property-review-dialog__error" role="alert">{dialog.error}</p> : null}
 
-            <button type="submit" disabled={dialog.isSubmitting}>
+            <button
+              type="submit"
+              className="elite-btn elite-btn--primary elite-btn--block"
+              disabled={dialog.isSubmitting}
+            >
               {dialog.isSubmitting ? "Submitting..." : "Submit review"}
             </button>
           </form>
         ) : (
           <>
             <p role="alert">{dialog.error}</p>
-            <button type="button" onClick={onClose}>
+            <button type="button" className="elite-btn elite-btn--secondary" onClick={onClose}>
               Continue reviewing the stay
             </button>
           </>
@@ -1777,7 +1786,7 @@ function AuthGateDialog({ prompt, onClose, onLogin }) {
       >
         <button
           type="button"
-          className="elite-property-modal__close"
+          className="elite-btn elite-btn--secondary elite-btn--icon elite-btn--sm elite-property-modal__close"
           onClick={onClose}
           aria-label="Close sign-in prompt"
         >
@@ -1793,10 +1802,10 @@ function AuthGateDialog({ prompt, onClose, onLogin }) {
         <p>{prompt.explanation}</p>
 
         <div className="elite-property-modal__actions">
-          <button type="button" onClick={onLogin}>
+          <button type="button" className="elite-btn elite-btn--primary" onClick={onLogin}>
             Sign in
           </button>
-          <button type="button" onClick={onClose}>
+          <button type="button" className="elite-btn elite-btn--secondary" onClick={onClose}>
             Keep browsing
           </button>
         </div>

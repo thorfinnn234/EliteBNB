@@ -155,12 +155,12 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`flex h-screen w-[250px] flex-col bg-[#172554] px-4 py-6 text-white ${className}`}
+      className={`flex h-screen w-[250px] flex-col bg-navy px-4 py-6 text-white ${className}`}
     >
       {/* LOGO */}
       <div className="mb-10 px-3">
         <h1 className="text-2xl font-extrabold tracking-tight">
-          Elite<span className="text-[#D4A72C]">BNB</span>
+          Elite<span className="text-gold">BNB</span>
         </h1>
 
         <p className="mt-1 text-xs text-white/45">
@@ -181,7 +181,7 @@ export default function Sidebar({
               onClick={() => handleNavigation(item)}
               className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition-all duration-200 ${
                 active
-                  ? "bg-[#D4A72C] text-[#172554] shadow-sm"
+                  ? "bg-gold text-navy shadow-sm"
                   : "text-white/70 hover:bg-white/10 hover:text-white"
               }`}
             >
@@ -190,7 +190,7 @@ export default function Sidebar({
                 strokeWidth={1.8}
                 className={
                   active
-                    ? "text-[#172554]"
+                    ? "text-navy"
                     : "text-white/65 group-hover:text-white"
                 }
               />
@@ -206,7 +206,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/65 transition hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-xl bg-red-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-red-700"
         >
           <LogOut size={19} strokeWidth={1.8} />
           Logout

@@ -85,24 +85,24 @@ export default function Reservations() {
   };
 
   return (
-    <section className="min-h-[50vh] bg-[#FAF9F6] p-8">
+    <section className="min-h-[50vh] bg-ivory p-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
             HOST
           </p>
 
-          <h1 className="mt-2 text-3xl font-extrabold text-[#172554]">
+          <h1 className="mt-2 text-3xl font-extrabold text-navy">
             Reservations
           </h1>
 
-          <p className="mt-2 text-[#64748B]">
+          <p className="mt-2 text-slate">
             Manage booking requests for your properties.
           </p>
         </div>
 
         {loading && (
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center text-[#64748B]">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center text-slate">
             Loading reservations...
           </div>
         )}
@@ -117,11 +117,11 @@ export default function Reservations() {
           !error &&
           reservations.length === 0 && (
             <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center">
-              <h2 className="text-lg font-bold text-[#172554]">
+              <h2 className="text-lg font-bold text-navy">
                 No reservations yet
               </h2>
 
-              <p className="mt-2 text-sm text-[#64748B]">
+              <p className="mt-2 text-sm text-slate">
                 New guest reservations will appear here.
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function Reservations() {
                   <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-lg font-bold text-[#172554]">
+                        <h2 className="text-lg font-bold text-navy">
                           {reservation.propertyTitle}
                         </h2>
 
@@ -152,14 +152,14 @@ export default function Reservations() {
                         </span>
                       </div>
 
-                      <p className="mt-2 text-sm text-[#64748B]">
+                      <p className="mt-2 text-sm text-slate">
                         Guest:{" "}
-                        <span className="font-semibold text-[#111827]">
+                        <span className="font-semibold text-charcoal">
                           {reservation.guestName}
                         </span>
                       </p>
 
-                      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#64748B]">
+                      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate">
                         <span>
                           Check-in:{" "}
                           {reservation.checkIn}
@@ -176,7 +176,7 @@ export default function Reservations() {
                         </span>
                       </div>
 
-                      <p className="mt-3 font-bold text-[#172554]">
+                      <p className="mt-3 font-bold text-navy">
                         ₦
                         {Number(
                           reservation.totalAmount
@@ -198,7 +198,7 @@ export default function Reservations() {
                             updatingId ===
                             reservation.id
                           }
-                          className="rounded-xl bg-[#172554] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+                          className="rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
                         >
                           {updatingId ===
                           reservation.id

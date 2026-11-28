@@ -1,9 +1,9 @@
 export default function Alert({ type = "info", title, children }) {
   const styles = {
-    info: "border-[#172554]/20 bg-[#172554]/5 text-[#172554]",
-    success: "border-[#16A34A]/20 bg-[#16A34A]/5 text-[#166534]",
-    error: "border-[#DC2626]/20 bg-[#DC2626]/5 text-[#991B1B]",
-    warning: "border-[#D4A72C]/30 bg-[#D4A72C]/10 text-[#7A5A00]",
+    info: "border-navy/20 bg-navy/5 text-navy",
+    success: "border-[#16A34A]/20 bg-[#16A34A]/5 text-success",
+    error: "border-danger/20 bg-danger/5 text-error",
+    warning: "border-gold/30 bg-gold/10 text-[#7A5A00]",
   };
 
   return (

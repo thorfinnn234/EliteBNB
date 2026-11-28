@@ -46,22 +46,22 @@ export default function PaymentCallback() {
   }, [searchParams]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FAF9F6] px-5">
+    <main className="flex min-h-screen items-center justify-center bg-ivory px-5">
       <div className="w-full max-w-lg rounded-[28px] border border-slate-200 bg-white p-8 text-center shadow-xl sm:p-10">
         <div className="mb-7">
-          <span className="text-2xl font-black text-[#172554]">
+          <span className="text-2xl font-black text-navy">
             Elite
-            <span className="text-[#D4A72C]">BNB</span>
+            <span className="text-gold">BNB</span>
           </span>
         </div>
 
         {status === "verifying" && (
           <>
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#D4A72C]/10">
-              <Loader2 className="h-9 w-9 animate-spin text-[#D4A72C]" />
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gold/10">
+              <Loader2 className="h-9 w-9 animate-spin text-gold" />
             </div>
 
-            <h1 className="mt-6 text-2xl font-black text-[#172554]">
+            <h1 className="mt-6 text-2xl font-black text-navy">
               Confirming payment
             </h1>
 
@@ -79,7 +79,7 @@ export default function PaymentCallback() {
               <CheckCircle2 className="h-10 w-10 text-emerald-600" />
             </div>
 
-            <h1 className="mt-6 text-3xl font-black text-[#172554]">
+            <h1 className="mt-6 text-3xl font-black text-navy">
               You're booked!
             </h1>
 
@@ -88,7 +88,7 @@ export default function PaymentCallback() {
             <button
               type="button"
               onClick={() => navigate("/user/trips")}
-              className="mt-8 w-full rounded-xl bg-[#172554] px-5 py-4 font-bold text-white transition hover:bg-[#1E3A8A]"
+              className="mt-8 w-full rounded-xl bg-navy px-5 py-4 font-bold text-white transition hover:bg-[#1E3A8A]"
             >
               View my trips
             </button>
@@ -101,7 +101,7 @@ export default function PaymentCallback() {
               <XCircle className="h-10 w-10 text-red-600" />
             </div>
 
-            <h1 className="mt-6 text-2xl font-black text-[#172554]">
+            <h1 className="mt-6 text-2xl font-black text-navy">
               Payment not confirmed
             </h1>
 
@@ -110,7 +110,7 @@ export default function PaymentCallback() {
             <button
               type="button"
               onClick={() => navigate("/user/trips")}
-              className="mt-8 w-full rounded-xl bg-[#172554] px-5 py-4 font-bold text-white"
+              className="mt-8 w-full rounded-xl bg-navy px-5 py-4 font-bold text-white"
             >
               Return to my trips
             </button>

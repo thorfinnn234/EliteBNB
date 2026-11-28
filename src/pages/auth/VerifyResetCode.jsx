@@ -1,38 +1,37 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout";
+import AuthRecoveryRestart from "../../components/auth/AuthRecoveryRestart";
 import { authService } from "../../services/authService";
+import { getApiErrorMessage } from "../../services/getApiErrorMessage";
 
+const CODE_LENGTH = 6;
+
+/**
+ * Second step of password recovery: checks the emailed code, then hands it to
+ * the reset step through router state so it never lands in the URL/history.
+ */
 export default function VerifyResetCode() {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const email = searchParams.get("email");
+  const email = searchParams.get("email")?.trim() ?? "";
 
   if (!email) {
-    return (
-      <AuthLayout>
-        <div className="text-center">
-          <p className="text-red-600">Invalid request. Please start over.</p>
-          <button
-            onClick={() => navigate("/forgot-password")}
-            className="mt-4 text-[#D4A72C]"
-          >
-            Back to Forgot Password
-          </button>
-        </div>
-      </AuthLayout>
-    );
+    return <AuthRecoveryRestart />;
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError("");
+    setNotice("");
 
-    if (!code.trim() || code.length !== 6) {
-      setError("Please enter a valid 6-digit code");
+    if (code.length !== CODE_LENGTH) {
+      setError(`Enter the ${CODE_LENGTH}-digit code from your email.`);
       return;
     }
 
@@ -40,55 +39,105 @@ export default function VerifyResetCode() {
 
     try {
       await authService.verifyResetCode({ email, code });
-      navigate(`/reset-password?email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}`);
+      navigate(`/reset-password?email=${encodeURIComponent(email)}`, {
+        state: { code },
+      });
     } catch (err) {
-      const message =
-        err.response?.data?.message || err.response?.data || "Invalid reset code";
-      setError(message);
+      setError(getApiErrorMessage(err, "Invalid or expired reset code"));
     } finally {
       setLoading(false);
     }
   };
 
+  const handleResend = async () => {
+    setError("");
+    setNotice("");
+    setResending(true);
+
+    try {
+      await authService.forgotPassword({ email });
+      setCode("");
+      setNotice("A new code is on its way. Earlier codes no longer work.");
+    } catch (err) {
+      setError(getApiErrorMessage(err, "We couldn't resend the code. Please try again."));
+    } finally {
+      setResending(false);
+    }
+  };
+
   return (
-    <AuthLayout>
-      <h1 className="font-[Manrope] text-2xl font-extrabold text-[#172554]">
-        Elite<span className="text-[#D4A72C]">BNB</span>
-      </h1>
+    <AuthLayout
+      showBrand
+      eyebrow="ACCOUNT RECOVERY"
+      visualTitle="Almost there."
+      visualCopy="Check your inbox for the 6-digit code. It expires 15 minutes after it was sent."
+      visualDetails={["Secure reset", "6-digit code", "15 minute window"]}
+    >
+      <div className="elite-auth-form">
+        <div className="elite-auth-form__intro">
+          <p className="elite-auth-form__eyebrow">CHECK YOUR EMAIL</p>
+          <h1>Enter your code.</h1>
+          <p>
+            We sent a 6-digit code to <strong>{email}</strong>.
+          </p>
+        </div>
 
-      <div className="mt-10">
-        <h2 className="font-[Manrope] text-3xl font-bold text-[#111827]">
-          Enter reset code
-        </h2>
+        <form onSubmit={handleSubmit} className="elite-auth-form__fields" noValidate>
+          <div className="elite-auth-form__field">
+            <label htmlFor="reset-code">Reset code</label>
+            <input
+              id="reset-code"
+              name="code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]*"
+              maxLength={CODE_LENGTH}
+              value={code}
+              onChange={(event) =>
+                setCode(event.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH))
+              }
+              placeholder="000000"
+              className="elite-field elite-auth-form__input elite-auth-form__input--code"
+              autoFocus
+              required
+            />
+          </div>
 
-        <p className="mt-2 text-sm text-[#64748B]">
-          Enter the 6-digit code we sent to your email.
+          {error ? (
+            <p className="elite-auth-form__error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          {notice ? (
+            <p className="elite-auth-form__notice" role="status">
+              {notice}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="elite-btn elite-btn--primary elite-btn--block elite-auth-form__submit"
+          >
+            {loading ? "Verifying…" : "Continue"}
+          </button>
+        </form>
+
+        <p className="elite-auth-form__switch">
+          Didn't get it?{" "}
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={resending}
+            className="elite-auth-form__text-button"
+          >
+            {resending ? "Sending…" : "Resend code"}
+          </button>
+          {" · "}
+          <Link to="/forgot-password">Use another email</Link>
         </p>
       </div>
-
-      {error && (
-        <div className="mt-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit}>
-        <input
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          maxLength={6}
-          placeholder="000000"
-          className="mt-8 h-14 w-full rounded-xl border border-[#E5E7EB] text-center text-xl tracking-[0.35em] outline-none focus:border-[#172554]"
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-5 h-12 w-full rounded-xl bg-[#172554] font-semibold text-white disabled:opacity-50"
-        >
-          {loading ? "Verifying..." : "Continue"}
-        </button>
-      </form>
     </AuthLayout>
   );
 }

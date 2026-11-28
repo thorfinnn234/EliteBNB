@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import registerVisualImage from "../../assets/home/story-coastal-dusk.jpg";
 import AuthLayout from "../../components/auth/AuthLayout";
 import { authService } from "../../services/authService";
+import { getApiErrorMessage } from "../../services/getApiErrorMessage";
 
 /**
  * Renders the account creation form while preserving the existing registration
@@ -53,11 +54,7 @@ export default function Register() {
 
       navigate(`/verify-email?email=${encodeURIComponent(formData.email)}`);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          err.response?.data ||
-          "Registration failed",
-      );
+      setError(getApiErrorMessage(err, "Registration failed"));
     } finally {
       setLoading(false);
     }
@@ -100,7 +97,7 @@ export default function Register() {
                 placeholder="Ada"
                 value={formData.firstName}
                 onChange={handleChange}
-                className="elite-auth-form__input"
+                className="elite-field elite-auth-form__input"
               />
             </div>
 
@@ -112,7 +109,7 @@ export default function Register() {
                 placeholder="Okafor"
                 value={formData.lastName}
                 onChange={handleChange}
-                className="elite-auth-form__input"
+                className="elite-field elite-auth-form__input"
               />
             </div>
           </div>
@@ -126,7 +123,7 @@ export default function Register() {
               placeholder="you@example.com"
               value={formData.email}
               onChange={handleChange}
-              className="elite-auth-form__input"
+              className="elite-field elite-auth-form__input"
             />
           </div>
 
@@ -138,7 +135,7 @@ export default function Register() {
               placeholder="+234 800 000 0000"
               value={formData.phoneNumber}
               onChange={handleChange}
-              className="elite-auth-form__input"
+              className="elite-field elite-auth-form__input"
             />
           </div>
 
@@ -150,7 +147,7 @@ export default function Register() {
                 name="role"
                 value={formData.role}
                 onChange={handleChange}
-                className="elite-auth-form__select"
+                className="elite-field elite-auth-form__select"
               >
                 <option value="USER">User</option>
                 <option value="HOST">Host</option>
@@ -173,7 +170,7 @@ export default function Register() {
                 placeholder="Password"
                 value={formData.password}
                 onChange={handleChange}
-                className="elite-auth-form__input"
+                className="elite-field elite-auth-form__input"
               />
 
               <button
@@ -190,7 +187,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="elite-auth-form__submit"
+            className="elite-btn elite-btn--primary elite-btn--block elite-auth-form__submit"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>

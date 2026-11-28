@@ -20,6 +20,7 @@ import {
 export const primaryHostNavItems = [
   {
     label: "Dashboard",
+    shortLabel: "Home",
     meta: "Briefing",
     icon: LayoutDashboard,
     to: "/host/dashboard",
@@ -38,6 +39,7 @@ export const primaryHostNavItems = [
   },
   {
     label: "Reservations",
+    shortLabel: "Bookings",
     meta: "Guest flow",
     icon: BarChart3,
     to: "/host/reservations",

@@ -21,10 +21,10 @@ export default function Modal({
     <div className="fixed inset-0 z-[120] grid place-items-center overflow-y-auto bg-black/45 p-4">
       <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-          <h3 className="text-lg font-bold text-[#111827]">{title}</h3>
+          <h3 className="text-lg font-bold text-charcoal">{title}</h3>
           <button
             onClick={onClose}
-            className="rounded-lg px-3 py-1.5 text-xl text-[#64748B] hover:bg-slate-100"
+            className="rounded-lg px-3 py-1.5 text-xl text-slate hover:bg-slate-100"
             aria-label="Close modal"
           >
             ×

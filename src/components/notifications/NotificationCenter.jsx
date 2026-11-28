@@ -173,13 +173,13 @@ function NotificationDetailModal({
         <button
           type="button"
           aria-label="Close notification"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] text-[#172554] transition hover:border-[#D4A72C] hover:text-[#9b751b]"
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] text-navy transition hover:border-gold hover:text-[#9b751b]"
           onClick={onClose}
         >
           <X size={18} aria-hidden="true" />
         </button>
 
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#172554] text-[#D4A72C]">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-gold">
           <NotificationTypeIcon
             type={notification.type}
             size={24}
@@ -187,12 +187,12 @@ function NotificationDetailModal({
           />
         </span>
 
-        <p className="mt-5 text-xs font-black uppercase tracking-[0.18em] text-[#D4A72C]">
+        <p className="mt-5 text-xs font-black uppercase tracking-[0.18em] text-gold">
           {notification.type || "Notification"}
         </p>
         <h2
           id="notification-detail-title"
-          className="mt-2 max-w-[15ch] font-serif text-4xl font-semibold leading-none text-[#172554] md:text-5xl"
+          className="mt-2 max-w-[15ch] font-serif text-4xl font-semibold leading-none text-navy md:text-5xl"
         >
           {notification.title || "EliteBNB update"}
         </h2>
@@ -201,12 +201,12 @@ function NotificationDetailModal({
           {notification.message || "No additional details were provided."}
         </p>
 
-        <dl className="mt-6 grid gap-3 rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 text-sm sm:grid-cols-2">
+        <dl className="mt-6 grid gap-3 rounded-2xl border border-[#E5E7EB] bg-ivory p-4 text-sm sm:grid-cols-2">
           <div>
             <dt className="font-bold uppercase tracking-[0.12em] text-[#94A3B8]">
               Date
             </dt>
-            <dd className="mt-1 font-semibold text-[#172554]">
+            <dd className="mt-1 font-semibold text-navy">
               {formattedDate}
             </dd>
           </div>
@@ -215,7 +215,7 @@ function NotificationDetailModal({
             <dt className="font-bold uppercase tracking-[0.12em] text-[#94A3B8]">
               State
             </dt>
-            <dd className="mt-1 font-semibold text-[#172554]">
+            <dd className="mt-1 font-semibold text-navy">
               {notification.read ? "Read" : "Unread"}
               {isUpdating ? " · updating" : ""}
             </dd>
@@ -226,7 +226,7 @@ function NotificationDetailModal({
               <dt className="font-bold uppercase tracking-[0.12em] text-[#94A3B8]">
                 Booking
               </dt>
-              <dd className="mt-1 font-semibold text-[#172554]">
+              <dd className="mt-1 font-semibold text-navy">
                 #{notification.bookingId}
               </dd>
             </div>
@@ -237,7 +237,7 @@ function NotificationDetailModal({
               <dt className="font-bold uppercase tracking-[0.12em] text-[#94A3B8]">
                 Property
               </dt>
-              <dd className="mt-1 font-semibold text-[#172554]">
+              <dd className="mt-1 font-semibold text-navy">
                 #{notification.propertyId}
               </dd>
             </div>
@@ -249,7 +249,7 @@ function NotificationDetailModal({
             <Link
               key={action.to}
               to={action.to}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#172554] px-5 text-sm font-black text-white no-underline transition hover:bg-[#0f1e46]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-navy px-5 text-sm font-black text-white no-underline transition hover:bg-navy-deep"
               onClick={onClose}
             >
               {action.label}
@@ -258,7 +258,7 @@ function NotificationDetailModal({
           ))}
           <button
             type="button"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#E5E7EB] px-5 text-sm font-black text-[#172554] transition hover:border-[#D4A72C]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#E5E7EB] px-5 text-sm font-black text-navy transition hover:border-gold"
             onClick={onClose}
           >
             Close
@@ -287,20 +287,20 @@ function NotificationCard({
       className={`rounded-2xl border p-2 shadow-sm transition ${
         notification.read
           ? "border-[#E5E7EB] bg-white"
-          : "border-[#D4A72C]/40 bg-[#fffdf7]"
+          : "border-gold/40 bg-[#fffdf7]"
       }`}
     >
-      <div className="flex gap-3">
+      <div className="flex flex-col sm:flex-row sm:gap-3">
         <button
           type="button"
-          className="flex min-w-0 flex-1 gap-4 rounded-xl p-3 text-left transition hover:bg-[#FAF9F6]"
+          className="flex min-w-0 flex-1 gap-3 rounded-xl p-3 text-left sm:gap-4 transition hover:bg-ivory"
           onClick={() => onOpen(notification)}
         >
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${
               notification.read
-                ? "bg-[#F8FAFC] text-[#64748B]"
-                : "bg-[#D4A72C]/10 text-[#D4A72C]"
+                ? "bg-[#F8FAFC] text-slate"
+                : "bg-gold/10 text-gold"
             }`}
           >
             <NotificationTypeIcon
@@ -312,19 +312,19 @@ function NotificationCard({
 
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-2">
-              <strong className="truncate text-[#172554]">
+              <strong className="truncate text-navy">
                 {notification.title || "EliteBNB update"}
               </strong>
 
               {!notification.read ? (
                 <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D4A72C]"
+                  className="h-2.5 w-2.5 shrink-0 rounded-full bg-gold"
                   aria-label="Unread notification"
                 />
               ) : null}
             </span>
 
-            <span className="mt-2 line-clamp-2 block text-sm leading-6 text-[#64748B]">
+            <span className="mt-2 line-clamp-2 block text-sm leading-6 text-slate">
               {notification.message || "No details provided."}
             </span>
 
@@ -335,14 +335,15 @@ function NotificationCard({
           </span>
         </button>
 
-        <div className="flex shrink-0 items-start gap-2 p-3 pl-0">
+        <div className="flex shrink-0 items-start justify-end gap-2 px-3 pb-2 sm:p-3 sm:pl-0">
           {!notification.read ? (
             <button
               type="button"
               disabled={updating}
               onClick={() => onRead(notification.id)}
               title="Mark as read"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#172554] transition hover:border-[#D4A72C] hover:text-[#D4A72C] disabled:opacity-50"
+              aria-label="Mark as read"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-navy transition hover:border-gold hover:text-gold disabled:opacity-50"
             >
               {updating ? (
                 <Loader2 size={16} className="animate-spin" />
@@ -357,6 +358,7 @@ function NotificationCard({
             disabled={updating}
             onClick={() => onDelete(notification.id)}
             title="Delete notification"
+            aria-label="Delete notification"
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#94A3B8] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
           >
             <Trash2 size={17} />
@@ -579,16 +581,16 @@ export default function NotificationCenter({ audience = "user" }) {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-[#FAF9F6] p-5 md:p-8">
+      <section className="min-h-screen bg-ivory p-4 sm:p-5 md:p-8">
         <div className="mx-auto max-w-5xl">
           <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white">
             <div className="text-center">
               <Loader2
                 size={30}
-                className="mx-auto animate-spin text-[#D4A72C]"
+                className="mx-auto animate-spin text-gold"
               />
 
-              <p className="mt-3 font-medium text-[#64748B]">
+              <p className="mt-3 font-medium text-slate">
                 Loading notifications...
               </p>
             </div>
@@ -599,19 +601,19 @@ export default function NotificationCenter({ audience = "user" }) {
   }
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-5 md:p-8">
+    <section className="min-h-screen bg-ivory p-5 md:p-8">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
               {copy.eyebrow}
             </p>
 
-            <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+            <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
               {copy.title}
             </h1>
 
-            <p className="mt-2 max-w-2xl text-[#64748B]">
+            <p className="mt-2 max-w-2xl text-slate">
               {copy.description}
             </p>
           </div>
@@ -621,7 +623,7 @@ export default function NotificationCenter({ audience = "user" }) {
               type="button"
               disabled={markingAll}
               onClick={handleMarkAllAsRead}
-              className="flex items-center justify-center gap-2 rounded-xl border border-[#D4A72C] bg-white px-4 py-3 text-sm font-semibold text-[#172554] transition hover:bg-[#fffaf0] disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-xl border border-gold bg-white px-4 py-3 text-sm font-semibold text-navy transition hover:bg-cream disabled:opacity-50"
             >
               {markingAll ? (
                 <>
@@ -642,16 +644,16 @@ export default function NotificationCenter({ audience = "user" }) {
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-[#64748B]">
+                <p className="text-sm font-medium text-slate">
                   All notifications
                 </p>
 
-                <p className="mt-2 text-3xl font-extrabold text-[#172554]">
+                <p className="mt-2 text-3xl font-extrabold text-navy">
                   {notifications.length}
                 </p>
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF9F6] text-[#D4A72C]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ivory text-gold">
                 <Bell size={23} aria-hidden="true" />
               </div>
             </div>
@@ -660,14 +662,14 @@ export default function NotificationCenter({ audience = "user" }) {
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-[#64748B]">Unread</p>
+                <p className="text-sm font-medium text-slate">Unread</p>
 
-                <p className="mt-2 text-3xl font-extrabold text-[#172554]">
+                <p className="mt-2 text-3xl font-extrabold text-navy">
                   {unreadCount}
                 </p>
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF9F6] text-[#D4A72C]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ivory text-gold">
                 <BellRing size={23} aria-hidden="true" />
               </div>
             </div>
@@ -682,15 +684,15 @@ export default function NotificationCenter({ audience = "user" }) {
 
         {notifications.length === 0 ? (
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-12 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FAF9F6] text-[#D4A72C]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ivory text-gold">
               <Bell size={28} aria-hidden="true" />
             </div>
 
-            <h2 className="mt-5 text-xl font-bold text-[#172554]">
+            <h2 className="mt-5 text-xl font-bold text-navy">
               {copy.emptyTitle}
             </h2>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#64748B]">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate">
               {copy.emptyBody}
             </p>
           </div>

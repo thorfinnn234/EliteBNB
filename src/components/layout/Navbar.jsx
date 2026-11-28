@@ -43,8 +43,8 @@ export default function Navbar({
         type="button"
         onClick={onMenuClick}
         className="flex h-9 w-9 items-center justify-center rounded-lg
-                   text-[#64748B] transition hover:bg-[#FAF9F6]
-                   hover:text-[#172554]"
+                   text-slate transition hover:bg-ivory
+                   hover:text-navy"
         aria-label="Toggle menu"
       >
         <Menu size={20} strokeWidth={1.8} />
@@ -57,7 +57,7 @@ export default function Navbar({
           type="button"
           onClick={() => navigate("/host/notifications")}
           className="relative flex h-9 w-9 items-center justify-center
-             text-[#111827] transition hover:text-[#D4A72C]"
+             text-charcoal transition hover:text-gold"
           aria-label="Notifications"
         >
           <Bell size={19} strokeWidth={1.8} />
@@ -65,7 +65,7 @@ export default function Navbar({
           {/* Notification dot */}
           <span
             className="absolute right-[6px] top-[5px] h-[5px] w-[5px]
-               rounded-full bg-[#D4A72C]"
+               rounded-full bg-gold"
           />
         </button>
 
@@ -74,7 +74,7 @@ export default function Navbar({
           type="button"
           ref={profileButtonRef}
           onClick={onProfileClick}
-          className="flex items-center gap-2.5 rounded-lg px-1 py-1 transition hover:bg-[#FAF9F6]"
+          className="flex items-center gap-2.5 rounded-lg px-1 py-1 transition hover:bg-ivory"
           aria-expanded={profileMenuOpen}
           aria-haspopup="menu"
           aria-label="Open profile menu"
@@ -88,7 +88,7 @@ export default function Navbar({
           ) : (
             <div
               className="flex h-9 w-9 items-center justify-center
-                         rounded-full bg-[#172554] text-xs font-semibold
+                         rounded-full bg-navy text-xs font-semibold
                          text-white"
             >
               {displayName.charAt(0).toUpperCase()}
@@ -96,14 +96,14 @@ export default function Navbar({
           )}
 
           <span
-            className="hidden text-[13px] font-medium text-[#111827] sm:block"
+            className="hidden text-[13px] font-medium text-charcoal sm:block"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
             Hi, {displayName}
             {displayRole}
           </span>
 
-          <ChevronDown size={14} strokeWidth={2} className="text-[#64748B]" />
+          <ChevronDown size={14} strokeWidth={2} className="text-slate" />
         </button>
       </div>
     </header>

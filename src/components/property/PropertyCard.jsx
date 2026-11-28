@@ -38,21 +38,21 @@ export default function PropertyCard({ property }) {
       <div className="p-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-bold text-[#111827]">
+            <h3 className="font-bold text-charcoal">
               {title}
             </h3>
 
-            <p className="mt-1 text-sm text-[#64748B]">
+            <p className="mt-1 text-sm text-slate">
               {location}
             </p>
           </div>
 
-          <span className="shrink-0 text-sm font-semibold text-[#172554]">
+          <span className="shrink-0 text-sm font-semibold text-navy">
             ★ {rating}
           </span>
         </div>
 
-        <p className="mt-3 text-xs text-[#64748B]">
+        <p className="mt-3 text-xs text-slate">
           {bedrooms} bed{bedrooms !== 1 ? "s" : ""}
           {" · "}
           {bathrooms} bath{bathrooms !== 1 ? "s" : ""}
@@ -61,11 +61,11 @@ export default function PropertyCard({ property }) {
         </p>
 
         <p className="mt-4 text-sm">
-          <span className="font-bold text-[#172554]">
+          <span className="font-bold text-navy">
             ₦{Number(pricePerNight).toLocaleString()}
           </span>
 
-          <span className="text-[#64748B]">
+          <span className="text-slate">
             {" "}
             / night
           </span>

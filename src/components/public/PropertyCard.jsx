@@ -47,7 +47,7 @@ export default function PropertyCard({
 
       <button
         type="button"
-        className="elite-property-card__wish"
+        className="elite-btn elite-btn--secondary elite-btn--icon elite-btn--sm elite-property-card__wish"
         aria-label={`Save ${name} to wishlist`}
       >
         <Heart size={18} aria-hidden="true" />

@@ -1,9 +1,9 @@
 export default function Badge({ children, tone = "navy", className = "" }) {
   const tones = {
-    navy: "bg-[#172554]/10 text-[#172554]",
-    gold: "bg-[#D4A72C]/15 text-[#8A6500]",
+    navy: "bg-navy/10 text-navy",
+    gold: "bg-gold/15 text-gold-deep",
     success: "bg-[#16A34A]/10 text-[#16A34A]",
-    error: "bg-[#DC2626]/10 text-[#DC2626]",
+    error: "bg-danger/10 text-danger",
     neutral: "bg-slate-100 text-slate-600",
   };
 

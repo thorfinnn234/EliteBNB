@@ -1,0 +1,486 @@
+/*
+ * EliteBNB shared UI components.
+ *
+ * Lives in the `components` layer: Tailwind utilities can still adjust a
+ * component (w-full, mt-4), and page stylesheets (unlayered) can still add
+ * layout. Page rules should NOT redefine colour, height, padding or radius
+ * of these components; that is what keeps every area consistent.
+ */
+@layer components {
+  /* ---------------------------------------------------------------------
+   * Buttons: .elite-btn + one variant
+   *   --primary   navy, the main action on a surface
+   *   --secondary outline, the alternative action
+   *   --ghost     text-only, low emphasis
+   *   --danger    destructive actions
+   * Modifiers: --sm (40px compact), --icon (square), --block (full width),
+   *            --on-dark (secondary/ghost on navy or imagery)
+   * States: :hover, :focus-visible, :active, :disabled / aria-disabled,
+   *         aria-busy="true" (loading spinner, label kept for width)
+   * ------------------------------------------------------------------- */
+  .elite-btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-navy);
+    --btn-border: transparent;
+    --btn-bg-hover: rgba(23, 37, 84, 0.06);
+    --btn-fg-hover: var(--btn-fg);
+    --btn-border-hover: var(--btn-border);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--elite-space-2);
+    min-height: 2.75rem;
+    padding: 0 var(--elite-space-5);
+    border: 1px solid var(--btn-border);
+    border-radius: var(--elite-radius-full);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--elite-font-ui);
+    font-size: var(--elite-text-small);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--elite-duration) var(--elite-ease),
+      border-color var(--elite-duration) var(--elite-ease),
+      color var(--elite-duration) var(--elite-ease),
+      box-shadow var(--elite-duration) var(--elite-ease),
+      transform var(--elite-duration-fast) var(--elite-ease);
+  }
+
+  .elite-btn svg {
+    flex: 0 0 auto;
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  .elite-btn:hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-border-hover);
+    color: var(--btn-fg-hover);
+  }
+
+  .elite-btn:active {
+    transform: translateY(1px);
+  }
+
+  .elite-btn:focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  .elite-btn:disabled,
+  .elite-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+    background: var(--btn-bg);
+    border-color: var(--btn-border);
+    color: var(--btn-fg);
+    box-shadow: none;
+  }
+
+  .elite-btn--primary {
+    --btn-bg: var(--color-navy);
+    --btn-fg: var(--color-white);
+    --btn-border: var(--color-navy);
+    --btn-bg-hover: var(--color-navy-light);
+    --btn-border-hover: var(--color-navy-light);
+  }
+
+  .elite-btn--primary:hover {
+    box-shadow: var(--elite-shadow-subtle);
+  }
+
+  .elite-btn--secondary {
+    --btn-bg: var(--color-white);
+    --btn-fg: var(--color-navy);
+    --btn-border: rgba(23, 37, 84, 0.2);
+    --btn-bg-hover: var(--color-white);
+    --btn-border-hover: var(--color-navy);
+  }
+
+  .elite-btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-navy);
+    --btn-border: transparent;
+    --btn-bg-hover: rgba(23, 37, 84, 0.06);
+  }
+
+  .elite-btn--danger {
+    --btn-bg: var(--color-error);
+    --btn-fg: var(--color-white);
+    --btn-border: var(--color-error);
+    --btn-bg-hover: #7f1d1d;
+    --btn-border-hover: #7f1d1d;
+  }
+
+  /* Secondary and ghost buttons placed on navy panels or photography */
+  .elite-btn--on-dark {
+    --btn-bg: rgba(250, 249, 246, 0.1);
+    --btn-fg: var(--color-white);
+    --btn-border: rgba(250, 249, 246, 0.22);
+    --btn-bg-hover: rgba(250, 249, 246, 0.18);
+    --btn-border-hover: rgba(212, 167, 44, 0.6);
+    --btn-fg-hover: var(--color-white);
+  }
+
+  .elite-btn--on-dark.elite-btn--ghost {
+    --btn-bg: transparent;
+    --btn-border: transparent;
+  }
+
+  /* On navy surfaces a navy primary would vanish: it inverts to gold. */
+  .elite-btn--primary.elite-btn--on-dark {
+    --btn-bg: var(--color-gold);
+    --btn-fg: var(--color-navy);
+    --btn-border: var(--color-gold);
+    --btn-bg-hover: #e0b744;
+    --btn-border-hover: #e0b744;
+    --btn-fg-hover: var(--color-navy);
+  }
+
+  .elite-btn--on-dark:focus-visible,
+  .elite-btn--primary.elite-btn--on-dark:focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  .elite-btn--sm {
+    min-height: 2.5rem;
+    padding: 0 var(--elite-space-4);
+  }
+
+  .elite-btn--icon {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0;
+  }
+
+  .elite-btn--icon.elite-btn--sm {
+    width: 2.5rem;
+    min-width: 2.5rem;
+  }
+
+  .elite-btn--block {
+    width: 100%;
+  }
+
+  /* Loading: keep the label for layout, overlay a spinner */
+  .elite-btn[aria-busy="true"] {
+    cursor: progress;
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .elite-btn[aria-busy="true"] > * {
+    visibility: hidden;
+  }
+
+  .elite-btn[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--btn-fg);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: elite-spin 700ms linear infinite;
+  }
+
+  /* ---------------------------------------------------------------------
+   * Form fields
+   *   .elite-label, .elite-field (input / select / textarea),
+   *   .elite-field-hint, .elite-field-error
+   * Invalid state: aria-invalid="true" on the control.
+   * ------------------------------------------------------------------- */
+  .elite-label {
+    display: block;
+    margin-bottom: var(--elite-space-2);
+    color: var(--color-navy);
+    font-family: var(--elite-font-ui);
+    font-size: var(--elite-text-small);
+    font-weight: 700;
+  }
+
+  .elite-field {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 var(--elite-space-4);
+    border: 1px solid rgba(23, 37, 84, 0.18);
+    border-radius: var(--elite-radius-md);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    font-family: var(--elite-font-body);
+    font-size: var(--elite-text-body); /* 16px stops iOS zoom on focus */
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-transform: none;
+    transition:
+      border-color var(--elite-duration) var(--elite-ease),
+      box-shadow var(--elite-duration) var(--elite-ease);
+  }
+
+  .elite-field--sm {
+    min-height: 2.5rem;
+  }
+
+  textarea.elite-field {
+    min-height: 7.5rem;
+    padding: var(--elite-space-3) var(--elite-space-4);
+    resize: vertical;
+  }
+
+  .elite-field::placeholder {
+    color: var(--color-slate);
+    opacity: 1;
+  }
+
+  .elite-field:hover {
+    border-color: rgba(23, 37, 84, 0.34);
+  }
+
+  .elite-field:focus,
+  .elite-field:focus-visible {
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px rgba(23, 37, 84, 0.16);
+    outline: none;
+  }
+
+  .elite-field[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .elite-field[aria-invalid="true"]:focus,
+  .elite-field[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.14);
+  }
+
+  .elite-field:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-ivory);
+    color: var(--color-slate);
+  }
+
+  .elite-field-hint,
+  .elite-field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--elite-space-1);
+    margin-top: var(--elite-space-2);
+    font-size: var(--elite-text-small);
+    line-height: 1.45;
+  }
+
+  .elite-field-hint {
+    color: var(--color-slate);
+  }
+
+  .elite-field-error {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------------------------------
+   * Card
+   * ------------------------------------------------------------------- */
+  .elite-card {
+    border: 1px solid rgba(23, 37, 84, 0.08);
+    border-radius: var(--elite-radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--elite-shadow-subtle);
+    padding: var(--elite-space-6);
+  }
+
+  .elite-card--flush {
+    overflow: hidden;
+    padding: 0;
+  }
+
+  @media (max-width: 640px) {
+    .elite-card {
+      padding: var(--elite-space-5);
+    }
+
+    .elite-card--flush {
+      padding: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+   * Status badge: .elite-badge + tone
+   * Every tone pairs a soft fill with a dark text colour (AA, 4.5:1+).
+   * ------------------------------------------------------------------- */
+  .elite-badge {
+    --badge-bg: var(--color-mist);
+    --badge-fg: var(--color-navy);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--elite-space-1);
+    min-height: 1.5rem;
+    padding: 0 var(--elite-space-3);
+    border-radius: var(--elite-radius-full);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-family: var(--elite-font-ui);
+    font-size: var(--elite-text-label);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .elite-badge::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .elite-badge--plain::before {
+    content: none;
+  }
+
+  .elite-badge--success {
+    --badge-bg: var(--color-success-soft);
+    --badge-fg: var(--color-success);
+  }
+
+  .elite-badge--warning {
+    --badge-bg: var(--color-cream);
+    --badge-fg: var(--color-gold-deep);
+  }
+
+  .elite-badge--danger {
+    --badge-bg: var(--color-error-soft);
+    --badge-fg: var(--color-error);
+  }
+
+  .elite-badge--info {
+    --badge-bg: rgba(23, 37, 84, 0.07);
+    --badge-fg: var(--color-navy);
+  }
+
+  /* ---------------------------------------------------------------------
+   * Skeleton loader
+   * ------------------------------------------------------------------- */
+  .elite-skeleton {
+    display: block;
+    border-radius: var(--elite-radius-sm);
+    background: linear-gradient(
+      100deg,
+      var(--color-stone) 20%,
+      var(--color-ivory) 42%,
+      var(--color-stone) 64%
+    );
+    background-size: 220% 100%;
+    animation: elite-shimmer 1.4s ease-in-out infinite;
+  }
+
+  .elite-skeleton--text {
+    height: 0.85rem;
+  }
+
+  .elite-skeleton--title {
+    height: 1.6rem;
+    width: 60%;
+  }
+
+  .elite-skeleton--block {
+    height: 100%;
+    min-height: 10rem;
+    border-radius: var(--elite-radius-lg);
+  }
+
+  /* ---------------------------------------------------------------------
+   * Empty state
+   * ------------------------------------------------------------------- */
+  .elite-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--elite-space-3);
+    padding: var(--elite-space-12) var(--elite-space-6);
+    border: 1px dashed rgba(23, 37, 84, 0.18);
+    border-radius: var(--elite-radius-lg);
+    background: var(--color-surface-warm);
+    text-align: center;
+  }
+
+  .elite-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-mist);
+    color: var(--color-navy);
+  }
+
+  .elite-empty__title {
+    margin: 0;
+    color: var(--color-navy);
+    font-family: var(--elite-font-display);
+    font-size: var(--elite-text-h3);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .elite-empty__text {
+    max-width: 38ch;
+    margin: 0;
+    color: var(--color-slate);
+    font-size: var(--elite-text-small);
+    line-height: 1.6;
+  }
+
+  .elite-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--elite-space-3);
+    margin-top: var(--elite-space-2);
+  }
+}
+
+@keyframes elite-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes elite-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elite-skeleton {
+    animation: none;
+  }
+
+  .elite-btn[aria-busy="true"]::after {
+    animation-duration: 1.6s;
+  }
+
+  .elite-btn,
+  .elite-field {
+    transition: none;
+  }
+}

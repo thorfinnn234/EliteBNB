@@ -356,16 +356,16 @@ export default function HostProfile() {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+      <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-4xl">
           <div className="flex min-h-[400px] items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white">
             <div className="text-center">
               <Loader2
                 size={30}
-                className="mx-auto animate-spin text-[#D4A72C]"
+                className="mx-auto animate-spin text-gold"
               />
 
-              <p className="mt-3 font-medium text-[#64748B]">
+              <p className="mt-3 font-medium text-slate">
                 Loading your profile...
               </p>
             </div>
@@ -376,21 +376,21 @@ export default function HostProfile() {
   }
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+    <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-4xl">
 
         {/* HEADER */}
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
               ACCOUNT
             </p>
 
-            <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+            <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
               Host Profile
             </h1>
 
-            <p className="mt-2 text-[#64748B]">
+            <p className="mt-2 text-slate">
               Manage your personal information
               and public host profile.
             </p>
@@ -400,7 +400,7 @@ export default function HostProfile() {
             <button
               type="button"
               onClick={handleEdit}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#D4A72C] px-5 py-3 font-semibold text-white transition hover:bg-[#b88d1d]"
+              className="flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-white transition hover:bg-[#b88d1d]"
             >
               <Edit2 size={18} />
               Edit Profile
@@ -438,7 +438,7 @@ export default function HostProfile() {
                   className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-md"
                 />
               ) : (
-                <div className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-[#D4A72C] to-[#b88d1d] text-3xl font-bold text-white shadow-md">
+                <div className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-gold to-[#b88d1d] text-3xl font-bold text-white shadow-md">
                   {initials || (
                     <UserRound size={34} />
                   )}
@@ -451,7 +451,7 @@ export default function HostProfile() {
                 onClick={() =>
                   fileInputRef.current?.click()
                 }
-                className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#172554] text-white shadow-md transition hover:bg-[#243b77] disabled:opacity-60"
+                className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-navy text-white shadow-md transition hover:bg-[#243b77] disabled:opacity-60"
                 title="Change profile photo"
               >
                 {uploadingImage ? (
@@ -474,12 +474,12 @@ export default function HostProfile() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-[#172554]">
+              <h2 className="text-2xl font-bold text-navy">
                 {formData.firstName}{" "}
                 {formData.lastName}
               </h2>
 
-              <p className="mt-1 text-[#64748B]">
+              <p className="mt-1 text-slate">
                 EliteBNB Host
               </p>
 
@@ -498,26 +498,26 @@ export default function HostProfile() {
 
           <div className="my-8 border-t border-[#E5E7EB]" />
 
-          <div className="mb-8 rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] p-5">
+          <div className="mb-8 rounded-2xl border border-[#E5E7EB] bg-ivory p-5">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <h3 className="text-lg font-bold text-[#172554]">
+                <h3 className="text-lg font-bold text-navy">
                   Complete profile
                 </h3>
 
-                <p className="mt-1 text-sm text-[#64748B]">
+                <p className="mt-1 text-sm text-slate">
                   {completedItems} of {completionItems.length} items completed
                 </p>
               </div>
 
-              <p className="text-3xl font-extrabold text-[#D4A72C]">
+              <p className="text-3xl font-extrabold text-gold">
                 {completionPercent}%
               </p>
             </div>
 
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-white">
               <div
-                className="h-full rounded-full bg-[#D4A72C] transition-all"
+                className="h-full rounded-full bg-gold transition-all"
                 style={{ width: `${completionPercent}%` }}
               />
             </div>
@@ -529,7 +529,7 @@ export default function HostProfile() {
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                     item.complete
                       ? "bg-green-50 text-green-700"
-                      : "bg-white text-[#64748B]"
+                      : "bg-white text-slate"
                   }`}
                 >
                   {item.complete ? "Done" : "Missing"}: {item.label}
@@ -540,7 +540,7 @@ export default function HostProfile() {
 
           {/* PERSONAL INFORMATION */}
           <div>
-            <h3 className="mb-6 text-lg font-bold text-[#172554]">
+            <h3 className="mb-6 text-lg font-bold text-navy">
               Personal Information
             </h3>
 
@@ -548,7 +548,7 @@ export default function HostProfile() {
 
               {/* FIRST NAME */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-[#64748B]">
+                <label className="mb-2 block text-sm font-medium text-slate">
                   First Name
                 </label>
 
@@ -558,13 +558,13 @@ export default function HostProfile() {
                   value={formData.firstName}
                   onChange={handleChange}
                   disabled={!isEditing}
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-[#172554] outline-none transition focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-ivory px-4 py-3 text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
               {/* LAST NAME */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-[#64748B]">
+                <label className="mb-2 block text-sm font-medium text-slate">
                   Last Name
                 </label>
 
@@ -574,13 +574,13 @@ export default function HostProfile() {
                   value={formData.lastName}
                   onChange={handleChange}
                   disabled={!isEditing}
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-[#172554] outline-none transition focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-ivory px-4 py-3 text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
               {/* EMAIL */}
               <div className="md:col-span-2">
-                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-[#64748B]">
+                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-slate">
                   <Mail size={16} />
                   Email Address
                 </label>
@@ -589,7 +589,7 @@ export default function HostProfile() {
                   type="email"
                   value={maskEmail(formData.email)}
                   disabled
-                  className="w-full cursor-not-allowed rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-[#64748B]"
+                  className="w-full cursor-not-allowed rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-slate"
                 />
 
                 <p className="mt-2 text-xs text-[#94A3B8]">
@@ -600,7 +600,7 @@ export default function HostProfile() {
 
               {/* PHONE */}
               <div>
-                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-[#64748B]">
+                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-slate">
                   <Phone size={16} />
                   Phone Number
                 </label>
@@ -612,13 +612,13 @@ export default function HostProfile() {
                   value={formData.phoneNumber}
                   onChange={handleChange}
                   disabled={!isEditing}
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-[#172554] outline-none transition focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-ivory px-4 py-3 text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
               {/* LOCATION */}
               <div>
-                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-[#64748B]">
+                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-slate">
                   <MapPin size={16} />
                   Location
                 </label>
@@ -630,13 +630,13 @@ export default function HostProfile() {
                   value={formData.location}
                   onChange={handleChange}
                   disabled={!isEditing}
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-[#172554] outline-none transition focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-ivory px-4 py-3 text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
 
               {/* BIO */}
               <div className="md:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-[#64748B]">
+                <label className="mb-2 block text-sm font-medium text-slate">
                   About You
                 </label>
 
@@ -648,7 +648,7 @@ export default function HostProfile() {
                   rows={5}
                   maxLength={1000}
                   placeholder="Tell guests a little about yourself as a host..."
-                  className="w-full resize-none rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-[#172554] outline-none transition focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full resize-none rounded-xl border border-[#E5E7EB] bg-ivory px-4 py-3 text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-60"
                 />
 
                 {isEditing && (
@@ -668,7 +668,7 @@ export default function HostProfile() {
                 type="button"
                 disabled={saving}
                 onClick={handleCancel}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] px-5 py-3 font-semibold text-[#172554] transition hover:bg-[#FAF9F6] disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] px-5 py-3 font-semibold text-navy transition hover:bg-ivory disabled:opacity-50"
               >
                 <X size={18} />
                 Cancel
@@ -678,7 +678,7 @@ export default function HostProfile() {
                 type="button"
                 disabled={saving}
                 onClick={handleSave}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#D4A72C] px-6 py-3 font-semibold text-white transition hover:bg-[#b88d1d] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 font-semibold text-white transition hover:bg-[#b88d1d] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? (
                   <>

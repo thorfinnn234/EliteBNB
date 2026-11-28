@@ -1,21 +1,33 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout";
 import { authService } from "../../services/authService";
+import { getApiErrorMessage } from "../../services/getApiErrorMessage";
 
+const REDIRECT_DELAY_MS = 1600;
+
+/**
+ * First step of password recovery: requests a reset code for an email.
+ * The backend answers the same way whether or not the account exists, so the
+ * copy here never confirms that an email is registered.
+ */
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
+  const [sent, setSent] = useState(false);
   const navigate = useNavigate();
+  const redirectTimer = useRef(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  useEffect(() => () => window.clearTimeout(redirectTimer.current), []);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError("");
-    setSuccess(false);
 
-    if (!email.trim()) {
+    const trimmedEmail = email.trim();
+
+    if (!trimmedEmail) {
       setError("Email is required");
       return;
     }
@@ -23,76 +35,82 @@ export default function ForgotPassword() {
     setLoading(true);
 
     try {
-      await authService.forgotPassword({ email });
-      setSuccess(true);
+      await authService.forgotPassword({ email: trimmedEmail });
+      setSent(true);
 
-      // Redirect to verify reset code page after 2 seconds
-      setTimeout(() => {
-        navigate(`/verify-reset-code?email=${encodeURIComponent(email)}`);
-      }, 2000);
+      redirectTimer.current = window.setTimeout(() => {
+        navigate(
+          `/verify-reset-code?email=${encodeURIComponent(trimmedEmail)}`,
+        );
+      }, REDIRECT_DELAY_MS);
     } catch (err) {
-      const message =
-        err.response?.data?.message || err.response?.data || "Failed to send reset code";
-      setError(message);
+      setError(getApiErrorMessage(err, "We couldn't send a reset code. Please try again."));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <AuthLayout>
-      <Link to="/" className="inline-flex items-center">
-        <h1 className="font-[Manrope] text-2xl font-extrabold text-[#172554]">
-          Elite<span className="text-[#D4A72C]">BNB</span>
-        </h1>
-      </Link>
+    <AuthLayout
+      showBrand
+      eyebrow="ACCOUNT RECOVERY"
+      visualTitle="A quiet way back in."
+      visualCopy="Reset your password in a couple of minutes and pick up right where your next stay left off."
+      visualDetails={["Secure reset", "6-digit code", "15 minute window"]}
+    >
+      <div className="elite-auth-form">
+        <div className="elite-auth-form__intro">
+          <p className="elite-auth-form__eyebrow">FORGOT PASSWORD</p>
+          <h1>Reset your password.</h1>
+          <p>
+            Enter the email on your account and we'll send you a 6-digit reset
+            code.
+          </p>
+        </div>
 
-      <div className="mt-10">
-        <h2 className="font-[Manrope] text-3xl font-bold text-[#111827]">
-          Forgot your password?
-        </h2>
+        <form onSubmit={handleSubmit} className="elite-auth-form__fields" noValidate>
+          <div className="elite-auth-form__field">
+            <label htmlFor="forgot-email">Email</label>
+            <input
+              id="forgot-email"
+              type="email"
+              name="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              className="elite-field elite-auth-form__input"
+              disabled={sent}
+              required
+            />
+          </div>
 
-        <p className="mt-2 text-sm leading-6 text-[#64748B]">
-          Enter your email and we’ll send you a reset code.
+          {error ? (
+            <p className="elite-auth-form__error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          {sent ? (
+            <p className="elite-auth-form__notice" role="status">
+              If an account exists for that email, a reset code is on its way.
+              Taking you to the next step…
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={loading || sent}
+            className="elite-btn elite-btn--primary elite-btn--block elite-auth-form__submit"
+          >
+            {loading ? "Sending…" : sent ? "Code sent" : "Send reset code"}
+          </button>
+        </form>
+
+        <p className="elite-auth-form__switch">
+          Remember your password? <Link to="/login">Back to login</Link>
         </p>
       </div>
-
-      {error && (
-        <div className="mt-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      {success && (
-        <div className="mt-4 rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-700">
-          Reset code sent successfully! Redirecting...
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="mt-8">
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter your email"
-          className="h-12 w-full rounded-xl border border-[#E5E7EB] px-4 outline-none focus:border-[#172554]"
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-5 h-12 w-full rounded-xl bg-[#172554] font-semibold text-white disabled:opacity-50"
-        >
-          {loading ? "Sending..." : "Send reset code"}
-        </button>
-      </form>
-
-      <p className="mt-5 text-center text-sm text-[#64748B]">
-        Remember your password?{" "}
-        <Link to="/login" className="font-semibold text-[#D4A72C]">
-          Back to login
-        </Link>
-      </p>
     </AuthLayout>
   );
 }

@@ -356,10 +356,10 @@ export default function EditListing() {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-[#FAF9F6] p-8">
+      <section className="min-h-screen bg-ivory p-8">
         <div className="mx-auto max-w-5xl">
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm">
-            <p className="font-semibold text-[#172554]">
+            <p className="font-semibold text-navy">
               Loading property...
             </p>
           </div>
@@ -369,29 +369,29 @@ export default function EditListing() {
   }
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] p-4 md:p-6 lg:p-8">
+    <section className="min-h-screen bg-ivory p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl">
         <button
           type="button"
           onClick={() =>
             navigate("/host/listings")
           }
-          className="mb-6 flex items-center gap-2 text-sm font-semibold text-[#64748B] hover:text-[#172554]"
+          className="mb-6 flex items-center gap-2 text-sm font-semibold text-slate hover:text-navy"
         >
           <ArrowLeft size={18} />
           Back to listings
         </button>
 
         <div className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">
             HOST
           </p>
 
-          <h1 className="mt-2 text-3xl font-extrabold text-[#172554] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold text-navy md:text-4xl">
             Edit Listing
           </h1>
 
-          <p className="mt-2 text-[#64748B]">
+          <p className="mt-2 text-slate">
             Update {formData.title}.
           </p>
         </div>
@@ -414,13 +414,13 @@ export default function EditListing() {
         >
           {/* PROPERTY INFO */}
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-bold text-[#172554]">
+            <h2 className="text-xl font-bold text-navy">
               Property information
             </h2>
 
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <div className="md:col-span-2">
-                <label className="mb-2 block text-sm font-semibold text-[#172554]">
+                <label className="mb-2 block text-sm font-semibold text-navy">
                   Property title
                 </label>
 
@@ -429,12 +429,12 @@ export default function EditListing() {
                   name="title"
                   value={formData.title}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-[#D1D5DB] px-4 py-3 outline-none focus:border-[#D4A72C]"
+                  className="w-full rounded-xl border border-[#D1D5DB] px-4 py-3 outline-none focus:border-gold"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-2 block text-sm font-semibold text-[#172554]">
+                <label className="mb-2 block text-sm font-semibold text-navy">
                   Description
                 </label>
 
@@ -443,12 +443,12 @@ export default function EditListing() {
                   value={formData.description}
                   onChange={handleChange}
                   rows={5}
-                  className="w-full resize-none rounded-xl border border-[#D1D5DB] px-4 py-3 outline-none focus:border-[#D4A72C]"
+                  className="w-full resize-none rounded-xl border border-[#D1D5DB] px-4 py-3 outline-none focus:border-gold"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#172554]">
+                <label className="mb-2 block text-sm font-semibold text-navy">
                   Location
                 </label>
 
@@ -462,13 +462,13 @@ export default function EditListing() {
                     name="location"
                     value={formData.location}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-[#D1D5DB] py-3 pl-11 pr-4 outline-none focus:border-[#D4A72C]"
+                    className="w-full rounded-xl border border-[#D1D5DB] py-3 pl-11 pr-4 outline-none focus:border-gold"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#172554]">
+                <label className="mb-2 block text-sm font-semibold text-navy">
                   Property type
                 </label>
 
@@ -482,7 +482,7 @@ export default function EditListing() {
                     name="propertyType"
                     value={formData.propertyType}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-[#D1D5DB] bg-white py-3 pl-11 pr-4 outline-none focus:border-[#D4A72C]"
+                    className="w-full rounded-xl border border-[#D1D5DB] bg-white py-3 pl-11 pr-4 outline-none focus:border-gold"
                   >
                     {PROPERTY_TYPES.map(
                       (type) => (
@@ -502,7 +502,7 @@ export default function EditListing() {
 
           {/* PRICING */}
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-bold text-[#172554]">
+            <h2 className="text-xl font-bold text-navy">
               Pricing & capacity
             </h2>
 
@@ -531,7 +531,7 @@ export default function EditListing() {
               ].map(
                 ([name, label, Icon]) => (
                   <div key={name}>
-                    <label className="mb-2 block text-sm font-semibold text-[#172554]">
+                    <label className="mb-2 block text-sm font-semibold text-navy">
                       {label}
                     </label>
 
@@ -547,7 +547,7 @@ export default function EditListing() {
                         name={name}
                         value={formData[name]}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-[#D1D5DB] py-3 pl-11 pr-4 outline-none focus:border-[#D4A72C]"
+                        className="w-full rounded-xl border border-[#D1D5DB] py-3 pl-11 pr-4 outline-none focus:border-gold"
                       />
                     </div>
                   </div>
@@ -558,7 +558,7 @@ export default function EditListing() {
 
           {/* AMENITIES */}
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-bold text-[#172554]">
+            <h2 className="text-xl font-bold text-navy">
               Amenities
             </h2>
 
@@ -580,8 +580,8 @@ export default function EditListing() {
                     }
                     className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold ${
                       selected
-                        ? "border-[#D4A72C] bg-[#D4A72C]/10 text-[#172554]"
-                        : "border-[#E5E7EB] text-[#64748B]"
+                        ? "border-gold bg-gold/10 text-navy"
+                        : "border-[#E5E7EB] text-slate"
                     }`}
                   >
                     {formatLabel(amenity)}
@@ -595,18 +595,18 @@ export default function EditListing() {
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-xl font-bold text-[#172554]">
+                <h2 className="text-xl font-bold text-navy">
                   Property photos
                 </h2>
 
-                <p className="mt-1 text-sm text-[#64748B]">
+                <p className="mt-1 text-sm text-slate">
                   Add, remove or choose the main
                   listing photo.
                 </p>
               </div>
 
               <label
-                className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#172554] px-5 py-3 text-sm font-semibold text-white ${
+                className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white ${
                   uploading
                     ? "pointer-events-none opacity-50"
                     : ""
@@ -629,7 +629,7 @@ export default function EditListing() {
             </div>
 
             {images.length === 0 ? (
-              <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#D1D5DB] py-12 text-[#64748B]">
+              <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#D1D5DB] py-12 text-slate">
                 <ImageIcon size={30} />
 
                 <p className="mt-3 text-sm">
@@ -651,10 +651,10 @@ export default function EditListing() {
                       />
 
                       {image.coverImage && (
-                        <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#172554] shadow">
+                        <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-navy shadow">
                           <Star
                             size={13}
-                            className="fill-[#D4A72C] text-[#D4A72C]"
+                            className="fill-gold text-gold"
                           />
                           Cover
                         </span>
@@ -662,7 +662,7 @@ export default function EditListing() {
                     </div>
 
                     <div className="space-y-2 p-3">
-                      <p className="text-xs font-semibold text-[#64748B]">
+                      <p className="text-xs font-semibold text-slate">
                         {formatLabel(
                           image.imageType ||
                             "OTHER"
@@ -679,7 +679,7 @@ export default function EditListing() {
                           onClick={() =>
                             handleSetCover(image)
                           }
-                          className="w-full rounded-lg border border-[#D4A72C] px-3 py-2 text-xs font-semibold text-[#172554] hover:bg-[#D4A72C]/10 disabled:opacity-50"
+                          className="w-full rounded-lg border border-gold px-3 py-2 text-xs font-semibold text-navy hover:bg-gold/10 disabled:opacity-50"
                         >
                           Set as cover
                         </button>
@@ -707,7 +707,7 @@ export default function EditListing() {
             )}
 
             {images.length === 1 && (
-              <p className="mt-4 text-xs text-[#64748B]">
+              <p className="mt-4 text-xs text-slate">
                 Add another photo before deleting
                 the only photo on this listing.
               </p>
@@ -722,7 +722,7 @@ export default function EditListing() {
                 navigate("/host/listings")
               }
               disabled={saving}
-              className="rounded-xl border border-[#E5E7EB] bg-white px-6 py-3 text-sm font-semibold text-[#172554]"
+              className="rounded-xl border border-[#E5E7EB] bg-white px-6 py-3 text-sm font-semibold text-navy"
             >
               Back
             </button>
@@ -730,7 +730,7 @@ export default function EditListing() {
             <button
               type="submit"
               disabled={saving || uploading}
-              className="rounded-xl bg-[#D4A72C] px-7 py-3 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-xl bg-gold px-7 py-3 text-sm font-semibold text-white disabled:opacity-50"
             >
               {saving
                 ? "Saving changes..."

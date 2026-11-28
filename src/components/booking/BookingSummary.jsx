@@ -10,20 +10,20 @@ export default function BookingSummary({
 
       <div className="mt-4 space-y-3 text-sm">
         <div className="flex justify-between gap-4">
-          <span className="text-[#64748B]">Property</span>
+          <span className="text-slate">Property</span>
           <span className="text-right font-medium">{property}</span>
         </div>
         <div className="flex justify-between gap-4">
-          <span className="text-[#64748B]">Dates</span>
+          <span className="text-slate">Dates</span>
           <span className="text-right font-medium">{dates}</span>
         </div>
         <div className="flex justify-between gap-4">
-          <span className="text-[#64748B]">Guests</span>
+          <span className="text-slate">Guests</span>
           <span className="text-right font-medium">{guests}</span>
         </div>
         <div className="flex justify-between border-t border-[#E5E7EB] pt-3 text-base font-bold">
           <span>Total</span>
-          <span className="text-[#172554]">{total}</span>
+          <span className="text-navy">{total}</span>
         </div>
       </div>
     </div>
