@@ -55,12 +55,13 @@ export default function FeaturedStay({
         </div>
 
         <div className="elite-featured-stay__actions">
-          <Link to={`${propertyPath}/${stay.id}`}>
+          <Link className="elite-btn elite-btn--primary" to={`${propertyPath}/${stay.id}`}>
             View stay
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <button
             type="button"
+            className="elite-btn elite-btn--secondary"
             aria-label={`Save ${stay.name} to wishlist`}
             aria-pressed={isSaved}
             disabled={favoriteLoading}

@@ -235,10 +235,10 @@ function CancelReservationDialog({
         ) : null}
 
         <div className="elite-reservation-modal__actions">
-          <button type="button" disabled={isCancelling} onClick={onClose}>
+          <button type="button" className="elite-btn elite-btn--secondary" disabled={isCancelling} onClick={onClose}>
             Keep trip
           </button>
-          <button type="button" disabled={isCancelling} onClick={onConfirm}>
+          <button type="button" className="elite-btn elite-btn--danger" disabled={isCancelling} onClick={onConfirm}>
             {isCancelling ? "Cancelling..." : "Cancel reservation"}
           </button>
         </div>
@@ -448,7 +448,7 @@ export default function ReservationDetails() {
             EliteBNB only opens reservations returned by your authenticated
             booking list, so another guest's booking cannot be displayed here.
           </p>
-          <Link to="/user/trips">
+          <Link className="elite-btn elite-btn--primary" to="/user/trips">
             Back to trips
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -530,7 +530,7 @@ export default function ReservationDetails() {
           <p>{status.description}</p>
 
           {status.code === "COMPLETED" ? (
-            <Link to="/user/reviews" className="elite-reservation-inline-link">
+            <Link to="/user/reviews" className="elite-btn elite-btn--primary elite-reservation-inline-link">
               Open reviews
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -539,7 +539,7 @@ export default function ReservationDetails() {
           {canCancelReservation ? (
             <button
               type="button"
-              className="elite-reservation-cancel-button"
+              className="elite-btn elite-btn--secondary elite-reservation-cancel-button"
               disabled={isCancelling}
               onClick={() => {
                 setCancelError("");
@@ -635,13 +635,13 @@ export default function ReservationDetails() {
 
         <div className="elite-reservation-actions">
           {propertyId ? (
-            <Link to={`/user/property/${propertyId}`}>
+            <Link className="elite-btn elite-btn--primary" to={`/user/property/${propertyId}`}>
               View property
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           ) : null}
 
-          <button type="button" disabled={messageLoading} onClick={handleMessageHost}>
+          <button type="button" className="elite-btn elite-btn--secondary" disabled={messageLoading} onClick={handleMessageHost}>
             <MessageCircle size={16} aria-hidden="true" />
             {messageLoading ? "Opening..." : "Message host"}
           </button>

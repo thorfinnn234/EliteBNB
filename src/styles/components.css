@@ -138,6 +138,17 @@
     --btn-border: transparent;
   }
 
+  /* Solid white button for navy panels (the quieter partner of gold). */
+  .elite-btn--inverse {
+    --btn-bg: var(--color-white);
+    --btn-fg: var(--color-navy);
+    --btn-border: var(--color-white);
+    --btn-bg-hover: var(--color-ivory);
+    --btn-border-hover: var(--color-ivory);
+    --btn-fg-hover: var(--color-navy);
+    outline-color: var(--color-gold);
+  }
+
   /* On navy surfaces a navy primary would vanish: it inverts to gold. */
   .elite-btn--primary.elite-btn--on-dark {
     --btn-bg: var(--color-gold);

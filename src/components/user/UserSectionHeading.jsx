@@ -28,7 +28,7 @@ export default function UserSectionHeading({
       </div>
 
       {actionLabel && actionTo ? (
-        <Link to={actionTo} className="elite-user-section-heading__action">
+        <Link to={actionTo} className="elite-btn elite-btn--ghost elite-btn--sm elite-user-section-heading__action">
           {actionLabel}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>

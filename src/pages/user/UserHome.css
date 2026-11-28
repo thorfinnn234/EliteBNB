@@ -13,10 +13,10 @@
   font-family: var(--elite-font-ui);
 }
 
-.elite-user-home a,
-.elite-user-home button,
-.elite-user-home input,
-.elite-user-home select {
+.elite-user-home a:where(:not(.elite-btn, .elite-field)),
+.elite-user-home button:where(:not(.elite-btn, .elite-field)),
+.elite-user-home input:where(:not(.elite-btn, .elite-field)),
+.elite-user-home select:where(:not(.elite-btn, .elite-field)) {
   font: inherit;
 }
 
@@ -181,6 +181,7 @@
 .elite-guest-search__field:focus-within {
   border-color: rgba(212, 167, 44, 0.5);
   background: var(--guest-white);
+  box-shadow: inset 0 0 0 2px var(--color-navy);
 }
 
 .elite-guest-search__field label {
@@ -211,32 +212,7 @@
 }
 
 .elite-guest-search__submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--elite-space-2);
-  min-height: 4.45rem;
-  padding: 0 var(--elite-space-5);
-  border: 0;
-  border-radius: var(--elite-radius-md);
-  background: var(--guest-navy);
-  color: var(--guest-white);
-  cursor: pointer;
-  font-weight: 800;
-  transition:
-    background-color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.elite-guest-search__submit:hover {
-  background: var(--color-navy-deep);
-  box-shadow: var(--elite-shadow-card);
-  transform: translateY(-1px);
-}
-
-.elite-guest-search__submit:active {
-  transform: translateY(0) scale(0.99);
+  align-self: stretch;
 }
 
 .elite-user-home__primary-grid {
@@ -417,59 +393,6 @@
   gap: var(--elite-space-3);
 }
 
-.elite-featured-stay__actions a,
-.elite-featured-stay__actions button,
-.elite-user-section-heading__action,
-.elite-upcoming-trip__action,
-.elite-saved-preview__action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--elite-space-2);
-  min-height: 2.55rem;
-  border-radius: var(--elite-radius-full);
-  font-size: var(--elite-text-small);
-  font-weight: 850;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.elite-featured-stay__actions a {
-  padding: 0 var(--elite-space-4);
-  background: var(--guest-navy);
-  color: var(--guest-white);
-}
-
-.elite-featured-stay__actions button {
-  padding: 0 var(--elite-space-4);
-  border: 1px solid rgba(23, 37, 84, 0.13);
-  background: transparent;
-  color: var(--guest-navy);
-  cursor: pointer;
-}
-
-.elite-featured-stay__actions a:hover,
-.elite-upcoming-trip__action:hover {
-  background: var(--color-navy-deep);
-  transform: translateY(-1px);
-}
-
-.elite-featured-stay__actions button:hover {
-  border-color: rgba(212, 167, 44, 0.5);
-  background: rgba(212, 167, 44, 0.08);
-  transform: translateY(-1px);
-}
-
-.elite-featured-stay__actions a:active,
-.elite-featured-stay__actions button:active,
-.elite-upcoming-trip__action:active,
-.elite-saved-preview__action:active {
-  transform: translateY(0) scale(0.99);
-}
-
 .elite-user-home__panel,
 .elite-user-home__section {
   padding: clamp(1rem, 2vw, 1.45rem);
@@ -497,18 +420,6 @@
   margin: var(--elite-space-2) 0 0;
   color: var(--guest-slate);
   line-height: 1.65;
-}
-
-.elite-user-section-heading__action,
-.elite-saved-preview__action {
-  color: var(--guest-navy);
-  white-space: nowrap;
-}
-
-.elite-user-section-heading__action:hover,
-.elite-saved-preview__action:hover {
-  color: var(--color-navy-deep);
-  transform: translateX(2px);
 }
 
 .elite-upcoming-trip {
@@ -589,9 +500,6 @@
 
 .elite-upcoming-trip__action {
   width: fit-content;
-  padding: 0 var(--elite-space-4);
-  background: var(--guest-navy);
-  color: var(--guest-white);
 }
 
 .elite-saved-preview {
@@ -847,23 +755,6 @@
   line-height: 1.55;
 }
 
-.elite-user-feedback a,
-.elite-user-feedback button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--elite-space-1);
-  min-height: 2.4rem;
-  padding: 0 var(--elite-space-3);
-  border: 0;
-  border-radius: var(--elite-radius-full);
-  background: var(--guest-navy);
-  color: var(--color-white);
-  cursor: pointer;
-  font-size: var(--elite-text-small);
-  font-weight: 850;
-  text-decoration: none;
-}
-
 .elite-user-skeleton,
 .elite-user-skeleton-grid {
   width: 100%;
@@ -1061,11 +952,7 @@
     padding: var(--elite-space-3) var(--elite-space-3);
   }
 
-  .elite-guest-search__submit {
-    min-height: 3.45rem;
-  }
-
-  .elite-featured-stay__media {
+    .elite-featured-stay__media {
     min-height: 19rem;
   }
 
@@ -1164,10 +1051,7 @@
     font-size: var(--elite-text-small);
   }
 
-  .elite-guest-search__submit {
-    min-height: 3.15rem;
   }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .elite-user-home [data-user-home-reveal] {
@@ -1270,8 +1154,7 @@
 }
 
 .elite-guest-search__submit {
-  border-radius: var(--elite-radius-lg);
-  box-shadow: inset 0 0 0 1px rgba(250, 249, 246, 0.08);
+  align-self: stretch;
 }
 
 .elite-user-home__primary-grid {
@@ -1322,11 +1205,6 @@
   font-weight: 900;
 }
 
-.elite-featured-stay__actions a,
-.elite-upcoming-trip__action {
-  box-shadow: inset 0 0 0 1px rgba(250, 249, 246, 0.08);
-}
-
 .elite-user-home__side-stack {
   gap: clamp(1.25rem, 2.4vw, 2rem);
 }
@@ -1357,8 +1235,13 @@
 }
 
 .elite-user-home__side-stack .elite-user-home__panel:first-child .elite-upcoming-trip__action {
-  background: var(--guest-white);
-  color: var(--guest-navy);
+  --btn-bg: var(--color-white);
+  --btn-fg: var(--color-navy);
+  --btn-border: var(--color-white);
+  --btn-bg-hover: var(--color-ivory);
+  --btn-border-hover: var(--color-ivory);
+  --btn-fg-hover: var(--color-navy);
+  outline-color: var(--color-gold);
 }
 
 .elite-user-home__section {
@@ -1429,6 +1312,10 @@
 
 .elite-user-home__section--discovery :is(h2, .elite-user-section-heading__action) {
   color: var(--guest-white);
+  --btn-fg: var(--color-white);
+  --btn-fg-hover: var(--color-white);
+  --btn-bg-hover: rgba(250, 249, 246, 0.12);
+  outline-color: var(--color-gold);
 }
 
 .elite-user-home__section--discovery .elite-user-section-heading__description {
@@ -1604,8 +1491,7 @@
     linear-gradient(120deg, rgba(255, 255, 255, 0.86), rgba(250, 249, 246, 0.74));
 }
 
-.elite-guest-search__field,
-.elite-guest-search__submit {
+.elite-guest-search__field {
   border-radius: 1rem 1rem 0.3rem 1rem;
 }
 
@@ -1713,7 +1599,6 @@
 
   .elite-user-home .elite-guest-search__submit {
     grid-column: 1 / -1;
-    min-height: 3.65rem;
   }
 }
 
@@ -2204,10 +2089,7 @@
     padding: var(--elite-space-2) var(--elite-space-3);
   }
 
-  .elite-user-home .elite-guest-search__submit {
-    min-height: 2.85rem;
   }
-}
 
 /* Visual freeze pass: the search now belongs to the concierge arrival scene
    itself. It spans the same grid as the greeting and briefing content, while

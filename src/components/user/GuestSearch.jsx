@@ -126,7 +126,7 @@ export default function GuestSearch({ initialValues, searchPath = "/search" }) {
         </select>
       </div>
 
-      <button type="submit" className="elite-guest-search__submit">
+      <button type="submit" className="elite-btn elite-btn--primary elite-guest-search__submit">
         <Search size={18} aria-hidden="true" />
         <span>Search</span>
       </button>

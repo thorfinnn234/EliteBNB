@@ -73,7 +73,7 @@ function ReadyReviewCard({ stay, onWriteReview }) {
         <h3>{stay.property}</h3>
         <span>{stay.location}</span>
       </div>
-      <button type="button" onClick={() => onWriteReview(stay)}>
+      <button type="button" className="elite-btn elite-btn--secondary elite-btn--block" onClick={() => onWriteReview(stay)}>
         <PenLine size={16} aria-hidden="true" />
         Write a review
       </button>
@@ -109,7 +109,7 @@ function ReviewModal({
       <div className="elite-review-modal__panel">
         <button
           type="button"
-          className="elite-review-modal__close"
+          className="elite-btn elite-btn--secondary elite-btn--icon elite-btn--sm elite-review-modal__close"
           aria-label="Close review form"
           onClick={onClose}
         >
@@ -146,6 +146,7 @@ function ReviewModal({
           <label>
             Review
             <textarea
+              className="elite-field"
               value={text}
               onChange={(event) => onChangeText(event.target.value)}
               rows={5}
@@ -155,7 +156,7 @@ function ReviewModal({
 
           {error ? <p className="elite-review-modal__error">{error}</p> : null}
 
-          <button type="submit" disabled={isSubmitting}>
+          <button type="submit" className="elite-btn elite-btn--primary" disabled={isSubmitting}>
             {isSubmitting ? "Saving draft..." : "Submit review"}
           </button>
         </form>

@@ -51,12 +51,13 @@ function FeaturedSavedStay({ onRemove, previewMode, removingId, stay }) {
           </strong>
         </div>
         <div className="elite-saved-feature__actions">
-          <Link to={`${propertyPath}/${stay.id}`}>
+          <Link className="elite-btn elite-btn--primary" to={`${propertyPath}/${stay.id}`}>
             Open stay
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <button
             type="button"
+            className="elite-btn elite-btn--secondary"
             aria-label={`Remove ${stay.name} from saved stays`}
             disabled={removingId === stay.id}
             onClick={() => onRemove(stay)}
@@ -88,7 +89,7 @@ function SavedCollectionCard({ onRemove, previewMode, removingId, stay }) {
       />
       <button
         type="button"
-        className="elite-saved-card__remove"
+        className="elite-btn elite-btn--secondary elite-btn--sm elite-saved-card__remove"
         aria-label={`Remove ${stay.name} from saved stays`}
         disabled={removingId === stay.id}
         onClick={() => onRemove(stay)}

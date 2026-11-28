@@ -68,7 +68,7 @@ function EmptyMessages({ onExplore }) {
       <p className="elite-messages-kicker">Private correspondence</p>
       <h2>No conversations yet</h2>
       <p>Questions about a stay? Open a property or reservation and message the host directly.</p>
-      <button type="button" onClick={onExplore}>
+      <button type="button" className="elite-btn elite-btn--primary" onClick={onExplore}>
         Explore stays
         <ArrowRight size={16} aria-hidden="true" />
       </button>
@@ -81,6 +81,7 @@ function Composer({ error, input, isSending, onChange, onSubmit }) {
     <form className="elite-messages-composer" onSubmit={onSubmit}>
       <div>
         <textarea
+          className="elite-field"
           value={input}
           maxLength={MAX_MESSAGE_LENGTH}
           onChange={(event) => onChange(event.target.value)}
@@ -91,7 +92,7 @@ function Composer({ error, input, isSending, onChange, onSubmit }) {
         <span>{input.length}/{MAX_MESSAGE_LENGTH}</span>
       </div>
       {error ? <p role="alert">{error}</p> : null}
-      <button type="submit" disabled={isSending || !input.trim()}>
+      <button type="submit" className="elite-btn elite-btn--primary" disabled={isSending || !input.trim()}>
         {isSending ? "Sending..." : "Send"}
         <Send size={16} aria-hidden="true" />
       </button>
@@ -227,7 +228,14 @@ export default function Messages() {
               <input placeholder="Find a conversation" aria-label="Find a conversation" />
             </label>
           </div>
-          {loading ? <p className="elite-messages-state">Loading conversations...</p> : null}
+          {loading ? (
+            <div className="elite-messages-state" role="status">
+              <span className="sr-only">Loading conversations...</span>
+              <span className="elite-skeleton elite-skeleton--text" aria-hidden="true" />
+              <span className="elite-skeleton elite-skeleton--text" aria-hidden="true" />
+              <span className="elite-skeleton elite-skeleton--text" aria-hidden="true" />
+            </div>
+          ) : null}
           {!loading && error ? <p className="elite-messages-state" role="alert">{error}</p> : null}
           {!loading && !error && !conversations.length ? <EmptyMessages onExplore={() => window.location.assign("/user/explore")} /> : null}
           <div className="elite-messages-list">
@@ -261,7 +269,12 @@ export default function Messages() {
               <p>Your private stay correspondence will appear here.</p>
             </div>
           ) : conversationLoading ? (
-            <p className="elite-messages-state">Loading correspondence...</p>
+            <div className="elite-messages-state" role="status">
+              <span className="sr-only">Loading correspondence...</span>
+              <span className="elite-skeleton elite-skeleton--text" aria-hidden="true" />
+              <span className="elite-skeleton elite-skeleton--text" aria-hidden="true" />
+              <span className="elite-skeleton elite-skeleton--text" aria-hidden="true" />
+            </div>
           ) : conversation ? (
             <>
               <header className="elite-messages-thread__header">

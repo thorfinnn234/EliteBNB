@@ -389,7 +389,7 @@ function UserTopbar({
         </Link>
         <Link
           to={notificationsTo}
-          className="elite-user-icon-button elite-user-icon-button--notifications"
+          className="elite-btn elite-btn--secondary elite-btn--icon elite-user-icon-button elite-user-icon-button--notifications"
           aria-label={notificationLabel}
         >
           <Bell size={18} aria-hidden="true" />

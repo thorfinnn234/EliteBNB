@@ -62,7 +62,7 @@ export function SectionErrorState({
       <h3>{title}</h3>
       <p>{description}</p>
       {onRetry ? (
-        <button type="button" onClick={onRetry}>
+        <button type="button" className="elite-btn elite-btn--secondary" onClick={onRetry}>
           Try again
         </button>
       ) : null}
@@ -80,7 +80,7 @@ export function SectionEmptyState({ title, description, actionLabel, actionTo })
       <h3>{title}</h3>
       <p>{description}</p>
       {actionLabel && actionTo ? (
-        <Link to={actionTo}>
+        <Link className="elite-btn elite-btn--primary" to={actionTo}>
           {actionLabel}
           <ArrowRight size={15} aria-hidden="true" />
         </Link>

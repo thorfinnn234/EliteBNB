@@ -354,7 +354,7 @@ export default function Search({ previewMode = false }) {
         action={
           <button
             type="button"
-            className="elite-user-page__ghost-button"
+            className="elite-btn elite-btn--secondary elite-user-page__ghost-button"
             aria-expanded={isFilterPanelOpen}
             aria-controls="elite-explore-filter-panel"
             onClick={() => setIsFilterPanelOpen((isOpen) => !isOpen)}
@@ -378,6 +378,7 @@ export default function Search({ previewMode = false }) {
         <label>
           Sort
           <select
+            className="elite-field"
             value={sortValue}
             onChange={(event) => setSortValue(event.target.value)}
           >
@@ -403,11 +404,12 @@ export default function Search({ previewMode = false }) {
               <h3>Shape the stay</h3>
             </div>
             <div className="elite-explore-filters__actions">
-              <button type="button" onClick={handleClearFilters}>
+              <button type="button" className="elite-btn elite-btn--ghost elite-btn--sm" onClick={handleClearFilters}>
                 Clear
               </button>
               <button
                 type="button"
+                className="elite-btn elite-btn--secondary elite-btn--icon elite-btn--sm"
                 aria-label="Close filters"
                 onClick={() => setIsFilterPanelOpen(false)}
               >
@@ -420,6 +422,7 @@ export default function Search({ previewMode = false }) {
             <label>
               Price
               <select
+                className="elite-field"
                 name="price"
                 value={filters.price}
                 onChange={handleFilterChange}
@@ -435,6 +438,7 @@ export default function Search({ previewMode = false }) {
             <label>
               Property type
               <select
+                className="elite-field"
                 name="propertyType"
                 value={filters.propertyType}
                 onChange={handleFilterChange}
@@ -450,6 +454,7 @@ export default function Search({ previewMode = false }) {
             <label>
               Bedrooms
               <select
+                className="elite-field"
                 name="bedrooms"
                 value={filters.bedrooms}
                 onChange={handleFilterChange}
@@ -466,6 +471,7 @@ export default function Search({ previewMode = false }) {
               <label>
                 Rating
                 <select
+                  className="elite-field"
                   name="rating"
                   value={filters.rating}
                   onChange={handleFilterChange}

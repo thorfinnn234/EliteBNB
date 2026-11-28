@@ -50,7 +50,7 @@ export default function UpcomingTrip({ actionTo = "/user/trips", trip }) {
 
         <p className="elite-upcoming-trip__note">{trip.note}</p>
 
-        <Link to={actionTo} className="elite-upcoming-trip__action">
+        <Link to={actionTo} className="elite-btn elite-btn--primary elite-upcoming-trip__action">
           View trip
           <ArrowRight size={15} aria-hidden="true" />
         </Link>

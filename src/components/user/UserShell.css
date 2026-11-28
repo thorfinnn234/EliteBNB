@@ -125,7 +125,6 @@
 .elite-user-sidebar__profile:focus-visible,
 .elite-user-sidebar__logout:focus-visible,
 .elite-user-topbar__profile:focus-visible,
-.elite-user-icon-button:focus-visible,
 .elite-user-back-top:focus-visible {
   outline: 2px solid rgba(212, 167, 44, 0.95);
   outline-offset: 3px;
@@ -331,7 +330,6 @@
 }
 
 .elite-user-sidebar__logout,
-.elite-user-icon-button,
 .elite-user-back-top {
   border: 0;
   cursor: pointer;
@@ -420,36 +418,6 @@
   display: flex;
   align-items: center;
   gap: var(--elite-space-3);
-}
-
-.elite-user-icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  width: 2.55rem;
-  height: 2.55rem;
-  border: 1px solid rgba(23, 37, 84, 0.12);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.64);
-  color: var(--user-navy);
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.elite-user-icon-button:hover {
-  border-color: rgba(212, 167, 44, 0.42);
-  background: var(--user-white);
-  color: var(--color-navy-deep);
-  transform: translateY(-1px);
-}
-
-.elite-user-icon-button:active {
-  transform: translateY(0) scale(0.98);
 }
 
 /* The badge appears only after the backend reports unread notifications. That
@@ -745,12 +713,7 @@
     gap: var(--elite-space-2);
   }
 
-  .elite-user-icon-button {
-    width: 2.4rem;
-    height: 2.4rem;
-  }
-
-  .elite-user-bottom-nav {
+    .elite-user-bottom-nav {
     left: max(0.5rem, env(safe-area-inset-left));
     right: max(0.5rem, env(safe-area-inset-right));
     bottom: max(0.45rem, env(safe-area-inset-bottom));

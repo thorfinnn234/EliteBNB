@@ -29,7 +29,7 @@ export default function SavedPreview({
         </Link>
       ))}
 
-      <Link to={actionTo} className="elite-saved-preview__action">
+      <Link to={actionTo} className="elite-btn elite-btn--ghost elite-btn--sm elite-saved-preview__action">
         View saved stays
         <ArrowRight size={15} aria-hidden="true" />
       </Link>

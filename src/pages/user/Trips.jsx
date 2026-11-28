@@ -99,19 +99,19 @@ function TripCard({
             {trip.propertyId ? (
               <Link
                 to={propertyDetailsPath}
-                className="elite-trip-card__property-link"
+                className="elite-btn elite-btn--secondary elite-trip-card__property-link"
               >
                 View property
               </Link>
             ) : null}
-            <Link to={reservationDetailsPath}>
+            <Link className="elite-btn elite-btn--primary" to={reservationDetailsPath}>
               View trip
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
             {canCancelPendingTrip ? (
               <button
                 type="button"
-                className="elite-trip-card__cancel"
+                className="elite-btn elite-btn--secondary elite-trip-card__cancel"
                 disabled={cancelling}
                 onClick={() => onCancelTrip(trip)}
               >
@@ -174,10 +174,10 @@ function CancelTripDialog({
         ) : null}
 
         <div className="elite-trip-cancel-modal__actions">
-          <button type="button" disabled={isCancelling} onClick={onClose}>
+          <button type="button" className="elite-btn elite-btn--secondary" disabled={isCancelling} onClick={onClose}>
             Keep trip
           </button>
-          <button type="button" disabled={isCancelling} onClick={onConfirm}>
+          <button type="button" className="elite-btn elite-btn--danger" disabled={isCancelling} onClick={onConfirm}>
             {isCancelling ? "Cancelling..." : "Cancel reservation"}
           </button>
         </div>

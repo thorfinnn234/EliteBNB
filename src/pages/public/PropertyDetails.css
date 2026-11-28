@@ -54,10 +54,10 @@ SHARED INTERACTIONS
 The details page is visually editorial, but its controls remain product-grade:
 clear focus rings, reliable disabled states, and no hidden account behavior.
 ========================================================= */
-.elite-property-detail button,
-.elite-property-detail input,
-.elite-property-detail select,
-.elite-property-detail textarea {
+.elite-property-detail button:where(:not(.elite-btn, .elite-field)),
+.elite-property-detail input:where(:not(.elite-btn, .elite-field)),
+.elite-property-detail select:where(:not(.elite-btn, .elite-field)),
+.elite-property-detail textarea:where(:not(.elite-btn, .elite-field)) {
   font: inherit;
 }
 

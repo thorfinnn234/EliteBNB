@@ -48,7 +48,7 @@ function ProfileField({ label, name, onChange, type = "text", value }) {
   return (
     <label className="elite-profile-field">
       {label}
-      <input name={name} type={type} value={value} onChange={onChange} />
+      <input className="elite-field" name={name} type={type} value={value} onChange={onChange} />
     </label>
   );
 }
@@ -136,11 +136,11 @@ function ProfileRecommendation({ propertyPath = "/user/property", stay }) {
           </strong>
         </div>
         <div className="elite-profile-recommendation__actions">
-          <Link to={`${propertyPath}/${stay.id}`}>
+          <Link className="elite-btn elite-btn--inverse" to={`${propertyPath}/${stay.id}`}>
             View stay
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
-          <button type="button" aria-label={`Save ${stay.name} to wishlist`}>
+          <button type="button" className="elite-btn elite-btn--secondary elite-btn--on-dark" aria-label={`Save ${stay.name} to wishlist`}>
             <Heart size={16} aria-hidden="true" />
             Save
           </button>
@@ -563,7 +563,7 @@ export default function UserProfile({ previewMode = false, previewUser }) {
         </dl>
         <button
           type="button"
-          className="elite-user-page__primary-button"
+          className="elite-btn elite-btn--primary elite-user-page__primary-button"
           onClick={() => setIsEditingProfile((isEditing) => !isEditing)}
         >
           <PenLine size={15} aria-hidden="true" />
@@ -618,7 +618,7 @@ export default function UserProfile({ previewMode = false, previewUser }) {
 
               <label className="elite-profile-field">
                 Account role
-                <input value={profile.role} readOnly />
+                <input className="elite-field" value={profile.role} readOnly />
               </label>
 
               {profileStatus.error ? (
@@ -627,7 +627,7 @@ export default function UserProfile({ previewMode = false, previewUser }) {
 
               <button
                 type="submit"
-                className="elite-user-page__primary-button"
+                className="elite-btn elite-btn--primary elite-user-page__primary-button"
                 disabled={profileStatus.isSaving}
               >
                 {profileStatus.isSaving ? "Saving..." : "Save profile"}
@@ -731,14 +731,14 @@ export default function UserProfile({ previewMode = false, previewUser }) {
               ))}
             </ul>
             <div className="elite-profile-account-actions">
-              <Link to={reviewsPath} className="elite-profile-review-link">
+              <Link to={reviewsPath} className="elite-btn elite-btn--secondary elite-profile-review-link">
                 <Star size={16} aria-hidden="true" />
                 View your reviews
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <button
                 type="button"
-                className="elite-profile-logout"
+                className="elite-btn elite-btn--danger elite-btn--block elite-profile-logout"
                 onClick={handleLogout}
               >
                 <LogOut size={16} aria-hidden="true" />

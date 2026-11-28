@@ -19,11 +19,11 @@
   padding: clamp(7rem, 9vw, 9rem) 0 clamp(4rem, 7vw, 6rem);
 }
 
-.elite-user-page a,
-.elite-user-page button,
-.elite-user-page input,
-.elite-user-page select,
-.elite-user-page textarea {
+.elite-user-page a:where(:not(.elite-btn, .elite-field)),
+.elite-user-page button:where(:not(.elite-btn, .elite-field)),
+.elite-user-page input:where(:not(.elite-btn, .elite-field)),
+.elite-user-page select:where(:not(.elite-btn, .elite-field)),
+.elite-user-page textarea:where(:not(.elite-btn, .elite-field)) {
   font: inherit;
 }
 
@@ -32,8 +32,9 @@
 .elite-user-page input:focus-visible,
 .elite-user-page select:focus-visible,
 .elite-user-page textarea:focus-visible {
-  outline: 2px solid rgba(212, 167, 44, 0.95);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(212, 167, 44, 0.85);
 }
 
 .elite-user-page-header {
@@ -91,23 +92,12 @@
   padding: clamp(1rem, 2vw, 1.5rem);
 }
 
-.elite-user-page__ghost-button,
-.elite-user-page__primary-button,
-.elite-explore-filters__header button,
-.elite-explore-amenities button,
-.elite-trip-card__footer a,
-.elite-saved-feature__actions a,
-.elite-saved-feature__actions button,
-.elite-saved-card__remove,
-.elite-ready-review button,
-.elite-review-modal__close,
-.elite-review-modal form > button,
-.elite-profile-logout {
+.elite-explore-amenities button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--elite-space-2);
-  min-height: 2.6rem;
+  min-height: 2.5rem;
   border-radius: var(--elite-radius-full);
   cursor: pointer;
   font-weight: 850;
@@ -120,59 +110,8 @@
     transform 180ms ease;
 }
 
-.elite-user-page__ghost-button {
-  padding: 0 var(--elite-space-4);
-  border: 1px solid rgba(23, 37, 84, 0.12);
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--guest-navy);
-}
-
-.elite-user-page__ghost-button:hover,
-.elite-explore-filters__header button:hover,
-.elite-saved-feature__actions button:hover,
-.elite-saved-card__remove:hover,
-.elite-ready-review button:hover,
-.elite-review-modal__close:hover {
-  border-color: rgba(212, 167, 44, 0.42);
-  background: var(--color-white);
-  color: var(--guest-navy);
-  transform: translateY(-1px);
-}
-
-.elite-user-page__ghost-button:active,
-.elite-explore-filters__header button:active,
-.elite-explore-amenities button:active,
-.elite-trip-card__footer a:active,
-.elite-saved-feature__actions a:active,
-.elite-saved-feature__actions button:active,
-.elite-saved-card__remove:active,
-.elite-ready-review button:active,
-.elite-review-modal__close:active,
-.elite-review-modal form > button:active,
-.elite-profile-logout:active {
+.elite-explore-amenities button:active {
   transform: translateY(0) scale(0.99);
-}
-
-.elite-user-page__primary-button,
-.elite-review-modal form > button {
-  width: fit-content;
-  padding: 0 var(--elite-space-4);
-  border: 0;
-  background: var(--guest-navy);
-  color: var(--color-white);
-}
-
-.elite-user-page__primary-button:hover,
-.elite-review-modal form > button:hover:not(:disabled),
-.elite-profile-logout:hover {
-  background: var(--color-navy-deep);
-  transform: translateY(-1px);
-}
-
-.elite-user-page__primary-button:disabled,
-.elite-review-modal form > button:disabled {
-  cursor: not-allowed;
-  opacity: 0.62;
 }
 
 .elite-user-tabs {
@@ -182,7 +121,7 @@
 }
 
 .elite-user-tabs button {
-  min-height: 2.55rem;
+  min-height: 2.5rem;
   padding: 0 var(--elite-space-4);
   border: 1px solid rgba(23, 37, 84, 0.1);
   border-radius: var(--elite-radius-full);
@@ -240,58 +179,9 @@
   text-transform: uppercase;
 }
 
-.elite-explore__toolbar select,
-.elite-explore-filters__grid select,
-.elite-profile-field input,
-.elite-review-modal textarea {
-  width: 100%;
-  min-height: 2.75rem;
-  border: 1px solid rgba(23, 37, 84, 0.12);
-  border-radius: var(--elite-radius-md);
-  background: rgba(255, 255, 255, 0.84);
-  color: var(--guest-charcoal);
-  font-size: var(--elite-text-small);
-  font-weight: 750;
-  letter-spacing: 0;
-  outline: 0;
-  text-transform: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.elite-explore__toolbar select,
-.elite-explore-filters__grid select {
-  padding: 0 var(--elite-space-10) 0 var(--elite-space-3);
-}
-
-.elite-profile-field input,
-.elite-review-modal textarea {
-  padding: 0 var(--elite-space-3);
-}
-
 .elite-review-modal textarea {
   min-height: 8rem;
-  padding-top: var(--elite-space-3);
   resize: vertical;
-}
-
-.elite-explore__toolbar select:hover,
-.elite-explore-filters__grid select:hover,
-.elite-profile-field input:hover,
-.elite-review-modal textarea:hover {
-  border-color: rgba(23, 37, 84, 0.22);
-  background: var(--color-white);
-}
-
-.elite-explore__toolbar select:focus,
-.elite-explore-filters__grid select:focus,
-.elite-profile-field input:focus,
-.elite-review-modal textarea:focus {
-  border-color: rgba(212, 167, 44, 0.55);
-  background: var(--color-white);
-  box-shadow: 0 0 0 4px rgba(212, 167, 44, 0.1);
 }
 
 .elite-explore-filters {
@@ -331,21 +221,6 @@
   line-height: 1.1;
 }
 
-.elite-explore-filters__header button,
-.elite-review-modal__close {
-  width: 2.45rem;
-  height: 2.45rem;
-  border: 1px solid rgba(23, 37, 84, 0.12);
-  background: rgba(250, 249, 246, 0.75);
-  color: var(--guest-navy);
-}
-
-.elite-explore-filters__actions button:first-child {
-  width: auto;
-  padding: 0 var(--elite-space-3);
-  font-size: var(--elite-text-label);
-}
-
 .elite-explore-filters__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -359,7 +234,7 @@
 }
 
 .elite-explore-amenities button {
-  min-height: 2.45rem;
+  min-height: 2.5rem;
   padding: 0 var(--elite-space-3);
   border: 1px solid rgba(23, 37, 84, 0.11);
   background: rgba(250, 249, 246, 0.82);
@@ -518,21 +393,6 @@
   text-transform: uppercase;
 }
 
-.elite-trip-card__footer a,
-.elite-trip-card__footer button,
-.elite-saved-feature__actions a {
-  padding: 0 var(--elite-space-4);
-  background: var(--guest-navy);
-  color: var(--color-white);
-}
-
-.elite-trip-card__footer a:hover,
-.elite-trip-card__footer button:hover:not(:disabled),
-.elite-saved-feature__actions a:hover {
-  background: var(--color-navy-deep);
-  transform: translateY(-1px);
-}
-
 .elite-trip-card__links {
   display: flex;
   flex-wrap: wrap;
@@ -540,21 +400,12 @@
   justify-content: flex-end;
 }
 
-.elite-trip-card__footer a.elite-trip-card__property-link {
-  border: 1px solid rgba(23, 37, 84, 0.14);
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--guest-navy);
-}
-
 .elite-trip-card__cancel {
-  border: 1px solid rgba(220, 38, 38, 0.22);
-  background: rgba(254, 242, 242, 0.94) !important;
-  color: var(--color-danger-hover) !important;
-}
-
-.elite-trip-card__cancel:disabled {
-  cursor: not-allowed;
-  opacity: 0.68;
+  --btn-fg: var(--color-error);
+  --btn-border: rgba(153, 27, 27, 0.28);
+  --btn-bg-hover: var(--color-error-soft);
+  --btn-border-hover: var(--color-error);
+  --btn-fg-hover: var(--color-error);
 }
 
 /* USER modals stay fixed to the current viewport and scroll inside their own
@@ -646,32 +497,7 @@
   margin-top: var(--elite-space-5);
 }
 
-.elite-trip-cancel-modal__actions button,
-.elite-reservation-modal__actions button {
-  min-height: 2.9rem;
-  border-radius: var(--elite-radius-full);
-  cursor: pointer;
-  font-weight: 900;
-  padding: 0 var(--elite-space-4);
-}
-
-.elite-trip-cancel-modal__actions button:first-child,
-.elite-reservation-modal__actions button:first-child {
-  border: 1px solid rgba(23, 37, 84, 0.14);
-  background: rgba(255, 255, 255, 0.75);
-  color: var(--guest-navy);
-}
-
-.elite-trip-cancel-modal__actions button:last-child,
-.elite-reservation-modal__actions button:last-child {
-  border: 1px solid rgba(220, 38, 38, 0.28);
-  background: var(--color-danger-hover);
-  color: var(--color-white);
-}
-
-.elite-trip-cancel-modal__actions button:disabled,
 .elite-trip-cancel-modal__close:disabled,
-.elite-reservation-modal__actions button:disabled,
 .elite-reservation-modal__close:disabled {
   cursor: not-allowed;
   opacity: 0.64;
@@ -739,15 +565,6 @@
   gap: var(--elite-space-3);
 }
 
-.elite-saved-feature__actions button,
-.elite-saved-card__remove,
-.elite-ready-review button {
-  padding: 0 var(--elite-space-3);
-  border: 1px solid rgba(23, 37, 84, 0.12);
-  background: rgba(250, 249, 246, 0.75);
-  color: var(--guest-navy);
-}
-
 .elite-saved-card {
   position: relative;
 }
@@ -756,12 +573,6 @@
   position: absolute;
   right: 0.75rem;
   bottom: 6.2rem;
-  min-height: 2.2rem;
-  padding: 0 var(--elite-space-3);
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--guest-navy);
-  font-size: var(--elite-text-label);
   backdrop-filter: blur(10px);
 }
 
@@ -1106,41 +917,8 @@
   margin-top: var(--elite-space-4);
 }
 
-.elite-profile-logout {
-  width: 100%;
-  border: 0;
-  background: var(--guest-navy);
-  color: var(--color-white);
-}
-
 .elite-profile-review-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--elite-space-2);
-  min-height: 2.55rem;
   margin-top: var(--elite-space-1);
-  border: 1px solid rgba(23, 37, 84, 0.12);
-  border-radius: var(--elite-radius-full);
-  background: rgba(250, 249, 246, 0.72);
-  color: var(--guest-navy);
-  font-size: var(--elite-text-small);
-  font-weight: 850;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.elite-profile-review-link:hover {
-  border-color: rgba(212, 167, 44, 0.42);
-  background: var(--color-white);
-  transform: translateY(-1px);
-}
-
-.elite-profile-review-link:active {
-  transform: translateY(0) scale(0.99);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1417,24 +1195,7 @@
   padding: clamp(1.05rem, 2.3vw, 1.8rem);
 }
 
-.elite-user-page__ghost-button,
-.elite-explore-filters__header button,
-.elite-saved-feature__actions button,
-.elite-saved-card__remove,
-.elite-ready-review button,
-.elite-review-modal__close,
-.elite-profile-review-link {
-  background: rgba(250, 249, 246, 0.7);
-}
-
-.elite-user-page__ghost-button:hover,
-.elite-explore-filters__header button:hover,
-.elite-explore-amenities button:hover,
-.elite-saved-feature__actions button:hover,
-.elite-saved-card__remove:hover,
-.elite-ready-review button:hover,
-.elite-review-modal__close:hover,
-.elite-profile-review-link:hover {
+.elite-explore-amenities button:hover {
   background: rgba(255, 255, 255, 0.86);
 }
 
@@ -1449,6 +1210,7 @@
 .elite-user-tabs button {
   border-color: transparent;
   background: transparent;
+  min-height: 2.5rem;
 }
 
 .elite-user-tabs button.is-active {
@@ -1580,8 +1342,13 @@
 }
 
 .elite-trip-card.is-prominent .elite-trip-card__footer a {
-  background: var(--color-white);
-  color: var(--guest-navy);
+  --btn-bg: var(--color-white);
+  --btn-fg: var(--color-navy);
+  --btn-border: var(--color-white);
+  --btn-bg-hover: var(--color-ivory);
+  --btn-border-hover: var(--color-ivory);
+  --btn-fg-hover: var(--color-navy);
+  outline-color: var(--color-gold);
 }
 
 .elite-saved-feature {
@@ -1690,18 +1457,6 @@
 
 .elite-user-profile .elite-profile-layout > .elite-user-page__surface:first-child .elite-profile-field {
   color: rgba(250, 249, 246, 0.68);
-}
-
-.elite-user-profile .elite-profile-layout > .elite-user-page__surface:first-child .elite-profile-field input {
-  border-color: rgba(250, 249, 246, 0.16);
-  background: rgba(250, 249, 246, 0.1);
-  color: var(--color-white);
-}
-
-.elite-user-profile .elite-profile-layout > .elite-user-page__surface:first-child .elite-profile-field input:hover,
-.elite-user-profile .elite-profile-layout > .elite-user-page__surface:first-child .elite-profile-field input:focus {
-  background: rgba(250, 249, 246, 0.15);
-  color: var(--color-white);
 }
 
 .elite-preference-toggle,
@@ -1949,14 +1704,12 @@
 
 .elite-user-page.is-public-search .elite-user-page__ghost-button,
 .elite-user-explore.is-user-shell-view .elite-user-page__ghost-button {
-  border-color: rgba(250, 249, 246, 0.2);
-  background: rgba(250, 249, 246, 0.1);
-  color: var(--color-white);
-}
-
-.elite-user-page.is-public-search .elite-user-page__ghost-button:hover,
-.elite-user-explore.is-user-shell-view .elite-user-page__ghost-button:hover {
-  background: rgba(250, 249, 246, 0.18);
+  --btn-bg: rgba(250, 249, 246, 0.1);
+  --btn-fg: var(--color-white);
+  --btn-border: rgba(250, 249, 246, 0.22);
+  --btn-bg-hover: rgba(250, 249, 246, 0.18);
+  --btn-border-hover: rgba(212, 167, 44, 0.6);
+  --btn-fg-hover: var(--color-white);
 }
 
 .elite-user-page.is-public-search .elite-user-page__surface {
@@ -2084,9 +1837,6 @@
   right: 1rem;
   bottom: auto;
   z-index: 4;
-  min-height: 2.28rem;
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(250, 249, 246, 0.92);
 }
 
 .elite-user-reviews .elite-user-page-header {
@@ -2212,7 +1962,6 @@
 
   .elite-user-explore .elite-guest-search__submit {
     grid-column: 1 / -1;
-    min-height: 3.65rem;
   }
 }
 
@@ -2283,11 +2032,7 @@
     gap: var(--elite-space-2);
   }
 
-  .elite-saved-feature__actions a,
-  .elite-saved-feature__actions button {
-    min-height: 2.45rem;
   }
-}
 
 /* Final route-hero and masonry pass. Each User page now has one clear visual
    character while preserving the same route components, mock data, filters,
@@ -2529,17 +2274,6 @@
 .elite-profile-identity > button {
   position: relative;
   z-index: 1;
-}
-
-.elite-profile-identity .elite-user-page__primary-button {
-  border: 1px solid rgba(250, 249, 246, 0.18);
-  background: var(--color-white);
-  color: var(--guest-navy);
-}
-
-.elite-profile-identity .elite-user-page__primary-button:hover {
-  background: rgba(250, 249, 246, 0.9);
-  color: var(--guest-navy);
 }
 
 .elite-profile-identity__copy h3 {
@@ -3074,38 +2808,6 @@
   flex-wrap: wrap;
 }
 
-.elite-profile-recommendation__actions a,
-.elite-profile-recommendation__actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--elite-space-2);
-  min-height: 2.58rem;
-  padding: 0 var(--elite-space-4);
-  border-radius: var(--elite-radius-full);
-  cursor: pointer;
-  font-size: var(--elite-text-small);
-  font-weight: 850;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.elite-profile-recommendation__actions a {
-  border: 0;
-  background: var(--guest-navy);
-  color: var(--color-white);
-}
-
-.elite-profile-recommendation__actions button {
-  border: 1px solid rgba(23, 37, 84, 0.13);
-  background: rgba(250, 249, 246, 0.78);
-  color: var(--guest-navy);
-}
-
 .elite-profile-recommendation__actions :is(a, button):hover {
   border-color: rgba(212, 167, 44, 0.4);
   transform: translateY(-1px);
@@ -3431,12 +3133,6 @@
   color: var(--guest-slate);
 }
 
-.elite-user-profile .elite-profile-layout > .elite-user-page__surface:first-child .elite-profile-field input {
-  border-color: rgba(23, 37, 84, 0.12);
-  background: rgba(255, 255, 255, 0.76);
-  color: var(--guest-charcoal);
-}
-
 .elite-profile-summary > p {
   color: var(--guest-slate);
 }
@@ -3471,17 +3167,6 @@
 
 .elite-profile-recommendation :is(.elite-profile-recommendation__location, .elite-profile-recommendation__content > p:not(.elite-user-page-header__eyebrow):not(.elite-profile-recommendation__location), .elite-profile-recommendation__meta small) {
   color: rgba(250, 249, 246, 0.72);
-}
-
-.elite-profile-recommendation__actions a {
-  background: var(--color-white);
-  color: var(--guest-navy);
-}
-
-.elite-profile-recommendation__actions button {
-  border-color: rgba(250, 249, 246, 0.18);
-  background: rgba(250, 249, 246, 0.08);
-  color: var(--color-white);
 }
 
 @media (max-width: 1280px) {
@@ -3974,12 +3659,6 @@
 .elite-user-page select:hover,
 .elite-user-home select:hover {
   border-color: rgba(23, 37, 84, 0.28);
-}
-
-.elite-user-page select:focus,
-.elite-user-home select:focus {
-  border-color: rgba(23, 37, 84, 0.72);
-  box-shadow: 0 0 0 4px rgba(212, 167, 44, 0.12);
 }
 
 /* Controlled discovery grids borrow a masonry rhythm without changing DOM
@@ -4996,73 +4675,17 @@ for ownership, then hydrated property data for imagery and stay facts.
 
 .elite-reservation-inline-link,
 .elite-reservation-actions a,
-.elite-reservation-actions button,
-.elite-reservation-cancel-button,
-.elite-reservation-empty a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  gap: var(--elite-space-2);
-  min-height: 2.75rem;
-  border-radius: var(--elite-radius-full);
-  cursor: pointer;
-  font-size: var(--elite-text-small);
-  font-weight: 900;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.elite-reservation-inline-link,
-.elite-reservation-actions a,
 .elite-reservation-empty a {
   margin-top: var(--elite-space-4);
-  border: 1px solid var(--guest-navy);
-  background: var(--guest-navy);
-  color: var(--color-white);
-  padding: 0 var(--elite-space-4);
-}
-
-.elite-reservation-actions button {
-  border: 1px solid rgba(23, 37, 84, 0.16);
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--guest-navy);
-  padding: 0 var(--elite-space-4);
-}
-
-.elite-reservation-inline-link:hover,
-.elite-reservation-actions a:hover,
-.elite-reservation-empty a:hover {
-  background: var(--color-navy-deep);
-  transform: translateY(-1px);
-}
-
-.elite-reservation-actions button:hover {
-  border-color: rgba(212, 167, 44, 0.42);
-  background: var(--color-white);
-  transform: translateY(-1px);
 }
 
 .elite-reservation-cancel-button {
   margin-top: var(--elite-space-4);
-  border: 1px solid rgba(220, 38, 38, 0.24);
-  background: rgba(254, 242, 242, 0.95);
-  color: var(--color-danger-hover);
-  padding: 0 var(--elite-space-4);
-}
-
-.elite-reservation-cancel-button:hover:not(:disabled) {
-  background: #fee2e2;
-  transform: translateY(-1px);
-}
-
-.elite-reservation-cancel-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.66;
+  --btn-fg: var(--color-error);
+  --btn-border: rgba(153, 27, 27, 0.28);
+  --btn-bg-hover: var(--color-error-soft);
+  --btn-border-hover: var(--color-error);
+  --btn-fg-hover: var(--color-error);
 }
 
 .elite-reservation-itinerary {
@@ -5423,18 +5046,6 @@ for ownership, then hydrated property data for imagery and stay facts.
 
 .elite-profile-recommendation .elite-user-page-header__eyebrow {
   color: var(--guest-gold);
-}
-
-.elite-profile-recommendation__actions a {
-  border-color: rgba(250, 249, 246, 0.2);
-  background: var(--color-white);
-  color: var(--guest-navy);
-}
-
-.elite-profile-recommendation__actions button {
-  border-color: rgba(250, 249, 246, 0.24);
-  background: rgba(250, 249, 246, 0.08);
-  color: var(--color-white);
 }
 
 .elite-user-page select,
@@ -5801,16 +5412,6 @@ for ownership, then hydrated property data for imagery and stay facts.
 }
 
 /* Logout buttons share a red destructive treatment. */
-.elite-profile-logout {
-  background: var(--color-danger);
-  color: var(--color-white);
-}
-
-.elite-profile-logout:hover {
-  background: var(--color-danger-hover);
-  color: var(--color-white);
-}
-
 /* Narrow phones: trip ticket details stack as label/value rows. */
 @media (max-width: 400px) {
   .elite-trips-hero-ticket dl {
